@@ -310,6 +310,14 @@ export interface CreateTaskRequest {
   seedHashHex: string;
 }
 
+export interface DomainServer {
+  baseUrl: string;
+  id: string;
+  name: string;
+  network: string;
+  suffixes?: string[];
+}
+
 export interface EventEnvelope {
   data?: Record<string, unknown>;
   entityId?: string;
@@ -565,6 +573,7 @@ export interface SetDefaultRootRequest {
 
 export interface Settings {
   applicationOpenMode: string;
+  domainServers?: DomainServer[];
   feeRateSatoshisPerKb: number;
   language: string;
   port: number;
@@ -579,6 +588,7 @@ export interface Settings {
 
 export interface SettingsUpdate {
   applicationOpenMode?: string;
+  domainServers?: DomainServer[];
   feeRateSatoshisPerKb?: number;
   language?: string;
   port?: number;

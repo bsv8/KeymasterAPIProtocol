@@ -658,6 +658,23 @@ schemas:
         type: string
       address:
         type: string
+  DomainServer:
+    type: object
+    required: [id, name, network, baseUrl]
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      network:
+        type: string
+        enum: [main, test]
+      baseUrl:
+        type: string
+      suffixes:
+        type: array
+        items:
+          type: string
   Services:
     type: object
     required: [satSuppliers]
@@ -742,6 +759,10 @@ schemas:
         $ref: '#/components/schemas/SchedulerSettings'
       services:
         $ref: '#/components/schemas/Services'
+      domainServers:
+        type: array
+        items:
+          $ref: '#/components/schemas/DomainServer'
       server:
         $ref: '#/components/schemas/ServerDefaults'
   SchedulerUpdate:
@@ -813,6 +834,10 @@ schemas:
         $ref: '#/components/schemas/SchedulerUpdate'
       server:
         $ref: '#/components/schemas/ServerUpdate'
+      domainServers:
+        type: array
+        items:
+          $ref: '#/components/schemas/DomainServer'
   CatalogRefreshRequest:
     type: object
     properties:

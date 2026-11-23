@@ -311,6 +311,14 @@ type CreateTaskRequest struct {
 	SeedHashHex string `json:"seedHashHex"`
 }
 
+type DomainServer struct {
+	BaseURL  string   `json:"baseUrl"`
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Network  string   `json:"network"`
+	Suffixes []string `json:"suffixes,omitempty"`
+}
+
 type EventEnvelope struct {
 	Data            map[string]any `json:"data,omitempty"`
 	EntityID        *string        `json:"entityId,omitempty"`
@@ -566,6 +574,7 @@ type SetDefaultRootRequest struct {
 
 type Settings struct {
 	ApplicationOpenMode  string            `json:"applicationOpenMode"`
+	DomainServers        []DomainServer    `json:"domainServers,omitempty"`
 	FeeRateSatoshisPerKb int64             `json:"feeRateSatoshisPerKb"`
 	Language             string            `json:"language"`
 	Port                 int               `json:"port"`
@@ -580,6 +589,7 @@ type Settings struct {
 
 type SettingsUpdate struct {
 	ApplicationOpenMode  *string          `json:"applicationOpenMode,omitempty"`
+	DomainServers        []DomainServer   `json:"domainServers,omitempty"`
 	FeeRateSatoshisPerKb *int64           `json:"feeRateSatoshisPerKb,omitempty"`
 	Language             *string          `json:"language,omitempty"`
 	Port                 *int             `json:"port,omitempty"`

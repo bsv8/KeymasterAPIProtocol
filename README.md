@@ -5,7 +5,7 @@ Keymaster 后台业务 API v1 的独立协议项目：现行消息规范与 Go�
 - Go module：`github.com/bsv8/KeymasterAPIProtocol`，包 `kmapi`
   （`go test ./...`）
 - npm 包：`keymaster-api-protocol`（`typescript/`，
-  `npm run typecheck && npm run build && npm test`）
+  `pnpm run typecheck && pnpm run build && pnpm test`）
 - 真值：`spec/protocol.yaml`；DTO、方法映射与协议常量由 `tools/gen` 派生
   （`kmapi/types.gen.go`、`kmapi/methods.gen.go`、`typescript/src/types.gen.ts`、`typescript/src/methods.gen.ts`，禁止手工修改）
 - 规范正文见 `docs/协议.md`
@@ -46,8 +46,8 @@ go test ./...
 ## TypeScript
 
 ```sh
-cd typescript && npm install
-npm run typecheck && npm run build && npm test
+cd typescript && pnpm install
+pnpm run typecheck && pnpm run build && pnpm test
 ```
 
 TS 经 WebSocket 工作，不依赖 React；单读取循环、串行写入、并发请求关联、超时/取消/关闭清理。

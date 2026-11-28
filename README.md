@@ -13,11 +13,13 @@ Keymaster 后台业务 API v1 的独立协议项目：现行消息规范与 Go�
 - 跨语言固定向量在工程仓 `parity/KeymasterAPIProtocol/`，
   命令为 `parity:keymaster-api-protocol`
 
-当前双语言版本为 `0.1.4`：Go 标签 `v0.1.4`，npm `keymaster-api-protocol@0.1.4`。钱包导入显式携带 `network`（`test` 或 `main`），由同一契约生成 Go／TypeScript 类型。
+当前双语言版本为 `0.1.7`：Go 标签 `v0.1.7`，npm `keymaster-api-protocol@0.1.7`。Go 与 TypeScript 由同一 `spec/protocol.yaml` 生成，产品应精确引用同一正式版本。
 
-`0.1.4` 新增只读诊断 `plugins.inspect`（归属 background，钱包管理可调、App 拒绝，初始化前/锁定可读）：返回后台实例标识、Go Runtime 标识与 `active`、真实单元列表及后台实际方法归属目录。同时包含目录视图 `knownApplications/favorites` 与 `connect.auth.revoke` 按已验证公钥全撤的澄清。
+`0.1.7` 新增 Aunel 直播发布方法 `live.publish.begin`／`append`／`finish`／`abort`：`begin` 从解锁的发布钱包创建并广播直播节目，`cover` 附件为封面；`append` 按顺序写入 fMP4，`media` 附件为输入字节；`finish` 关闭输入、写入 END 并登记可售归档；`abort` 中止媒体输入并释放会话。
 
-`0.1.3` 契约移除 `wallet.import.password`：只接收 `keyMaterial` 和 `network`；TS 便利方法为 `walletImport(keyMaterial, network)`。导入不解密，解锁单独调用。Go 与 TypeScript 客户端遵循同一契约；产品应精确引用同一正式版本。
+`wallet.import` 为无密码导入，只接收 `keyMaterial` 和 `network`；源格式解析、标签和重新加密留给 Web，后续解锁使用已有方法。TS 便利方法为 `walletImport(keyMaterial, network)`。
+
+CLI Web 的全局应用打开方式通过 `Settings.applicationOpenMode` / `SettingsUpdate.applicationOpenMode` 传递（`iframe` / `popup`）。
 
 ## 布局
 

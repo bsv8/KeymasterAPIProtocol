@@ -101,6 +101,26 @@ methods:
     result: WalletImportResponse
     timeout: long
     description: 导入纯 KeyHold 密钥（显式指定 test/main；不恢复业务记录，不覆盖已有钱包）
+  - name: live.publish.begin
+    params: LivePublishBeginRequest
+    result: LivePublishBeginResult
+    timeout: long
+    description: 从解锁的发布钱包创建并广播直播节目，附件 cover 为封面
+  - name: live.publish.append
+    params: LivePublishSessionRequest
+    result: Ok
+    timeout: long
+    description: 按顺序将 fMP4 数据写入直播，附件 media 为输入字节
+  - name: live.publish.finish
+    params: LivePublishSessionRequest
+    result: LivePublishFinishResult
+    timeout: long
+    description: 关闭输入，写入 END 并登记可售归档
+  - name: live.publish.abort
+    params: LivePublishSessionRequest
+    result: Ok
+    timeout: short
+    description: 中止媒体输入并释放发布会话
   - name: roots.list
     params: null
     result: RootsView
@@ -422,6 +442,52 @@ errors:
     description: 内部错误
 errorsNote: 对外 Connect 错误只使用 KeymasterConnect 正式错误表；后台 Connect 错误码不在此另造
 schemas:
+  LivePublishBeginRequest:
+    type: object
+    required: [aunelOrigin, title, description, width, height, network, maxPublicationFeeSatoshis]
+    properties:
+      aunelOrigin:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+      width:
+        type: integer
+      height:
+        type: integer
+      network:
+        type: string
+        enum: [main, test]
+      maxPublicationFeeSatoshis:
+        type: integer
+        format: uint64
+  LivePublishBeginResult:
+    type: object
+    required: [sessionId, streamId, watchUrl]
+    properties:
+      sessionId:
+        type: string
+      streamId:
+        type: string
+      watchUrl:
+        type: string
+  LivePublishSessionRequest:
+    type: object
+    required: [sessionId]
+    properties:
+      sessionId:
+        type: string
+  LivePublishFinishResult:
+    type: object
+    required: [streamId, endNodeId, endNodeSeedHash]
+    properties:
+      streamId:
+        type: string
+      endNodeId:
+        type: string
+      endNodeSeedHash:
+        type: string
   Status:
     type: object
     required: [initialized, state, product, apiVersion]

@@ -366,6 +366,32 @@ export interface Info {
 export interface JsonValue {
 }
 
+export interface LivePublishBeginRequest {
+  aunelOrigin: string;
+  description: string;
+  height: number;
+  maxPublicationFeeSatoshis: number;
+  network: string;
+  title: string;
+  width: number;
+}
+
+export interface LivePublishBeginResult {
+  sessionId: string;
+  streamId: string;
+  watchUrl: string;
+}
+
+export interface LivePublishFinishResult {
+  endNodeId: string;
+  endNodeSeedHash: string;
+  streamId: string;
+}
+
+export interface LivePublishSessionRequest {
+  sessionId: string;
+}
+
 export interface MarketAddRequest {
   indexseedhashhex?: string;
   url?: string;

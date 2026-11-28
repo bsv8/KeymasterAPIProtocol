@@ -43,6 +43,10 @@ export const MethodEventsSubscribe = "events.subscribe"; // params=EventsSubscri
 export const MethodFilesBrowse = "files.browse"; // params=BrowseRequest result=BrowseView timeout=short
 export const MethodFilesList = "files.list"; // params=null result=FilesView timeout=short
 export const MethodInfoGet = "info.get"; // params=null result=Info timeout=short
+export const MethodLivePublishAbort = "live.publish.abort"; // params=LivePublishSessionRequest result=Ok timeout=short
+export const MethodLivePublishAppend = "live.publish.append"; // params=LivePublishSessionRequest result=Ok timeout=long
+export const MethodLivePublishBegin = "live.publish.begin"; // params=LivePublishBeginRequest result=LivePublishBeginResult timeout=long
+export const MethodLivePublishFinish = "live.publish.finish"; // params=LivePublishSessionRequest result=LivePublishFinishResult timeout=long
 export const MethodPluginsInspect = "plugins.inspect"; // params=null result=PluginsInspectView timeout=short
 export const MethodPricingBatch = "pricing.batch"; // params=PricingBatchRequest result=PricingBatchResponse timeout=short
 export const MethodPricingClearFile = "pricing.clearFile"; // params=PricingClearRequest result=PricingClearResponse timeout=short
@@ -108,6 +112,10 @@ export const MethodTimeout: Record<string, string> = {
   "files.browse": "short",
   "files.list": "short",
   "info.get": "short",
+  "live.publish.abort": "short",
+  "live.publish.append": "long",
+  "live.publish.begin": "long",
+  "live.publish.finish": "long",
   "plugins.inspect": "short",
   "pricing.batch": "short",
   "pricing.clearFile": "short",
@@ -174,6 +182,10 @@ export const MethodParams: Record<string, string> = {
   "files.browse": "BrowseRequest",
   "files.list": "null",
   "info.get": "null",
+  "live.publish.abort": "LivePublishSessionRequest",
+  "live.publish.append": "LivePublishSessionRequest",
+  "live.publish.begin": "LivePublishBeginRequest",
+  "live.publish.finish": "LivePublishSessionRequest",
   "plugins.inspect": "null",
   "pricing.batch": "PricingBatchRequest",
   "pricing.clearFile": "PricingClearRequest",
@@ -240,6 +252,10 @@ export const MethodResult: Record<string, string> = {
   "files.browse": "BrowseView",
   "files.list": "FilesView",
   "info.get": "Info",
+  "live.publish.abort": "Ok",
+  "live.publish.append": "Ok",
+  "live.publish.begin": "LivePublishBeginResult",
+  "live.publish.finish": "LivePublishFinishResult",
   "plugins.inspect": "PluginsInspectView",
   "pricing.batch": "PricingBatchResponse",
   "pricing.clearFile": "PricingClearResponse",

@@ -367,6 +367,32 @@ type Info struct {
 type JsonValue struct {
 }
 
+type LivePublishBeginRequest struct {
+	AunelOrigin               string `json:"aunelOrigin"`
+	Description               string `json:"description"`
+	Height                    int    `json:"height"`
+	MaxPublicationFeeSatoshis uint64 `json:"maxPublicationFeeSatoshis"`
+	Network                   string `json:"network"`
+	Title                     string `json:"title"`
+	Width                     int    `json:"width"`
+}
+
+type LivePublishBeginResult struct {
+	SessionID string `json:"sessionId"`
+	StreamID  string `json:"streamId"`
+	WatchURL  string `json:"watchUrl"`
+}
+
+type LivePublishFinishResult struct {
+	EndNodeID       string `json:"endNodeId"`
+	EndNodeSeedHash string `json:"endNodeSeedHash"`
+	StreamID        string `json:"streamId"`
+}
+
+type LivePublishSessionRequest struct {
+	SessionID string `json:"sessionId"`
+}
+
 type MarketAddRequest struct {
 	Indexseedhashhex *string `json:"indexseedhashhex,omitempty"`
 	URL              *string `json:"url,omitempty"`

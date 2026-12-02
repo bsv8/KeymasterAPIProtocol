@@ -444,7 +444,7 @@ errorsNote: 对外 Connect 错误只使用 KeymasterConnect 正式错误表；�
 schemas:
   LivePublishBeginRequest:
     type: object
-    required: [aunelOrigin, title, description, width, height, network, maxPublicationFeeSatoshis]
+    required: [aunelOrigin, title, description, network, maxPublicationFeeSatoshis]
     properties:
       aunelOrigin:
         type: string
@@ -452,10 +452,6 @@ schemas:
         type: string
       description:
         type: string
-      width:
-        type: integer
-      height:
-        type: integer
       network:
         type: string
         enum: [main, test]

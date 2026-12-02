@@ -13,7 +13,9 @@ Keymaster 后台业务 API v1 的独立协议项目：现行消息规范与 Go�
 - 跨语言固定向量在工程仓 `parity/KeymasterAPIProtocol/`，
   命令为 `parity:keymaster-api-protocol`
 
-当前双语言版本为 `0.1.7`：Go 标签 `v0.1.7`，npm `keymaster-api-protocol@0.1.7`。Go 与 TypeScript 由同一 `spec/protocol.yaml` 生成，产品应精确引用同一正式版本。
+当前双语言版本为 `0.1.8`：Go 标签 `v0.1.8`，npm `keymaster-api-protocol@0.1.8`。Go 与 TypeScript 由同一 `spec/protocol.yaml` 生成，产品应精确引用同一正式版本。
+
+`0.1.8` 移除直播发布 `width`／`height`：单媒体节目单以 fMP4 为准，不再传输分辨率。
 
 `0.1.7` 新增 Aunel 直播发布方法 `live.publish.begin`／`append`／`finish`／`abort`：`begin` 从解锁的发布钱包创建并广播直播节目，`cover` 附件为封面；`append` 按顺序写入 fMP4，`media` 附件为输入字节；`finish` 关闭输入、写入 END 并登记可售归档；`abort` 中止媒体输入并释放会话。
 

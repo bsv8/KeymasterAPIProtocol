@@ -369,11 +369,9 @@ export interface JsonValue {
 export interface LivePublishBeginRequest {
   aunelOrigin: string;
   description: string;
-  height: number;
   maxPublicationFeeSatoshis: number;
   network: string;
   title: string;
-  width: number;
 }
 
 export interface LivePublishBeginResult {

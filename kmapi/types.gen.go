@@ -370,11 +370,9 @@ type JsonValue struct {
 type LivePublishBeginRequest struct {
 	AunelOrigin               string `json:"aunelOrigin"`
 	Description               string `json:"description"`
-	Height                    int    `json:"height"`
 	MaxPublicationFeeSatoshis uint64 `json:"maxPublicationFeeSatoshis"`
 	Network                   string `json:"network"`
 	Title                     string `json:"title"`
-	Width                     int    `json:"width"`
 }
 
 type LivePublishBeginResult struct {

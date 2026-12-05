@@ -56,6 +56,8 @@ export const MethodRootsAdd = "roots.add"; // params=AddRootRequest result=AddRo
 export const MethodRootsList = "roots.list"; // params=null result=RootsView timeout=short
 export const MethodRootsRemove = "roots.remove"; // params=RootRemoveRequest result=RevisionedOk timeout=short
 export const MethodRootsSetDefault = "roots.setDefault"; // params=SetDefaultRootRequest result=RevisionedOk timeout=short
+export const MethodSettingsArbitrationList = "settings.arbitration.list"; // params=null result=ArbitrationServicesView timeout=short
+export const MethodSettingsArbitrationTest = "settings.arbitration.test"; // params=ArbitrationTestRequest result=ArbitrationFeeInfo timeout=long
 export const MethodSettingsGet = "settings.get"; // params=null result=Settings timeout=short
 export const MethodSettingsReset = "settings.reset"; // params=RevisionRequest result=Settings timeout=short
 export const MethodSettingsUpdate = "settings.update"; // params=SettingsUpdate result=Settings timeout=short
@@ -125,6 +127,8 @@ export const MethodTimeout: Record<string, string> = {
   "roots.list": "short",
   "roots.remove": "short",
   "roots.setDefault": "short",
+  "settings.arbitration.list": "short",
+  "settings.arbitration.test": "long",
   "settings.get": "short",
   "settings.reset": "short",
   "settings.update": "short",
@@ -195,6 +199,8 @@ export const MethodParams: Record<string, string> = {
   "roots.list": "null",
   "roots.remove": "RootRemoveRequest",
   "roots.setDefault": "SetDefaultRootRequest",
+  "settings.arbitration.list": "null",
+  "settings.arbitration.test": "ArbitrationTestRequest",
   "settings.get": "null",
   "settings.reset": "RevisionRequest",
   "settings.update": "SettingsUpdate",
@@ -265,6 +271,8 @@ export const MethodResult: Record<string, string> = {
   "roots.list": "RootsView",
   "roots.remove": "RevisionedOk",
   "roots.setDefault": "RevisionedOk",
+  "settings.arbitration.list": "ArbitrationServicesView",
+  "settings.arbitration.test": "ArbitrationFeeInfo",
   "settings.get": "Settings",
   "settings.reset": "Settings",
   "settings.update": "Settings",

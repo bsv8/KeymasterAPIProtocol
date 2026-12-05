@@ -161,6 +161,16 @@ methods:
     result: Settings
     timeout: short
     description: 设置全文
+  - name: settings.arbitration.list
+    params: null
+    result: ArbitrationServicesView
+    timeout: short
+    description: 读取当前钱包网络生效的仲裁服务目录
+  - name: settings.arbitration.test
+    params: ArbitrationTestRequest
+    result: ArbitrationFeeInfo
+    timeout: long
+    description: 对生效目录中的指定服务发起认证费率查询，不提交仲裁或写入配置
   - name: settings.update
     params: SettingsUpdate
     result: Settings
@@ -720,6 +730,38 @@ schemas:
         type: string
       address:
         type: string
+  ArbitrationServicesView:
+    type: object
+    required: [services]
+    properties:
+      services:
+        type: array
+        items:
+          $ref: '#/components/schemas/ArbitrationService'
+  ArbitrationTestRequest:
+    type: object
+    required: [publicKeyHex, address]
+    properties:
+      publicKeyHex:
+        type: string
+      address:
+        type: string
+  ArbitrationFeeInfo:
+    type: object
+    required: [unit, baseSat, perItemSat, retentionSeconds]
+    properties:
+      unit:
+        type: string
+        enum: [content-item]
+      baseSat:
+        type: integer
+        format: uint64
+      perItemSat:
+        type: integer
+        format: uint64
+      retentionSeconds:
+        type: integer
+        format: uint64
   DomainServer:
     type: object
     required: [id, name, network, baseUrl]

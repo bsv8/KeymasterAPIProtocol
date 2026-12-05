@@ -18,10 +18,26 @@ export interface AppDisplay {
   name: string;
 }
 
+export interface ArbitrationFeeInfo {
+  baseSat: number;
+  perItemSat: number;
+  retentionSeconds: number;
+  unit: string;
+}
+
 export interface ArbitrationService {
   address?: string;
   name?: string;
   publicKeyHex?: string;
+}
+
+export interface ArbitrationServicesView {
+  services: ArbitrationService[];
+}
+
+export interface ArbitrationTestRequest {
+  address: string;
+  publicKeyHex: string;
 }
 
 export interface BrowseEntry {

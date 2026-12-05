@@ -19,10 +19,26 @@ type AppDisplay struct {
 	Name        string `json:"name"`
 }
 
+type ArbitrationFeeInfo struct {
+	BaseSat          uint64 `json:"baseSat"`
+	PerItemSat       uint64 `json:"perItemSat"`
+	RetentionSeconds uint64 `json:"retentionSeconds"`
+	Unit             string `json:"unit"`
+}
+
 type ArbitrationService struct {
 	Address      *string `json:"address,omitempty"`
 	Name         *string `json:"name,omitempty"`
 	PublicKeyHex *string `json:"publicKeyHex,omitempty"`
+}
+
+type ArbitrationServicesView struct {
+	Services []ArbitrationService `json:"services"`
+}
+
+type ArbitrationTestRequest struct {
+	Address      string `json:"address"`
+	PublicKeyHex string `json:"publicKeyHex"`
 }
 
 type BrowseEntry struct {

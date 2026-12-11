@@ -57,7 +57,7 @@ export const MethodRootsList = "roots.list"; // params=null result=RootsView tim
 export const MethodRootsRemove = "roots.remove"; // params=RootRemoveRequest result=RevisionedOk timeout=short
 export const MethodRootsSetDefault = "roots.setDefault"; // params=SetDefaultRootRequest result=RevisionedOk timeout=short
 export const MethodSettingsArbitrationList = "settings.arbitration.list"; // params=null result=ArbitrationServicesView timeout=short
-export const MethodSettingsArbitrationTest = "settings.arbitration.test"; // params=ArbitrationTestRequest result=ArbitrationFeeInfo timeout=long
+export const MethodSettingsArbitrationTest = "settings.arbitration.test"; // params=ArbitrationTestRequest result=ArbitrationConnectionStatus timeout=long
 export const MethodSettingsGet = "settings.get"; // params=null result=Settings timeout=short
 export const MethodSettingsReset = "settings.reset"; // params=RevisionRequest result=Settings timeout=short
 export const MethodSettingsUpdate = "settings.update"; // params=SettingsUpdate result=Settings timeout=short
@@ -272,7 +272,7 @@ export const MethodResult: Record<string, string> = {
   "roots.remove": "RevisionedOk",
   "roots.setDefault": "RevisionedOk",
   "settings.arbitration.list": "ArbitrationServicesView",
-  "settings.arbitration.test": "ArbitrationFeeInfo",
+  "settings.arbitration.test": "ArbitrationConnectionStatus",
   "settings.get": "Settings",
   "settings.reset": "Settings",
   "settings.update": "Settings",

@@ -59,7 +59,7 @@ const (
 	MethodRootsRemove              = "roots.remove"               // params=RootRemoveRequest result=RevisionedOk timeout=short
 	MethodRootsSetDefault          = "roots.setDefault"           // params=SetDefaultRootRequest result=RevisionedOk timeout=short
 	MethodSettingsArbitrationList  = "settings.arbitration.list"  // params=nil result=ArbitrationServicesView timeout=short
-	MethodSettingsArbitrationTest  = "settings.arbitration.test"  // params=ArbitrationTestRequest result=ArbitrationFeeInfo timeout=long
+	MethodSettingsArbitrationTest  = "settings.arbitration.test"  // params=ArbitrationTestRequest result=ArbitrationConnectionStatus timeout=long
 	MethodSettingsGet              = "settings.get"               // params=nil result=Settings timeout=short
 	MethodSettingsReset            = "settings.reset"             // params=RevisionRequest result=Settings timeout=short
 	MethodSettingsUpdate           = "settings.update"            // params=SettingsUpdate result=Settings timeout=short
@@ -278,7 +278,7 @@ var MethodResult = map[string]string{
 	"roots.remove":               "RevisionedOk",
 	"roots.setDefault":           "RevisionedOk",
 	"settings.arbitration.list":  "ArbitrationServicesView",
-	"settings.arbitration.test":  "ArbitrationFeeInfo",
+	"settings.arbitration.test":  "ArbitrationConnectionStatus",
 	"settings.get":               "Settings",
 	"settings.reset":             "Settings",
 	"settings.update":            "Settings",

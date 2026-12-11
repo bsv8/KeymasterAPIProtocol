@@ -18,11 +18,8 @@ export interface AppDisplay {
   name: string;
 }
 
-export interface ArbitrationFeeInfo {
-  baseSat: number;
-  perItemSat: number;
-  retentionSeconds: number;
-  unit: string;
+export interface ArbitrationConnectionStatus {
+  connected: boolean;
 }
 
 export interface ArbitrationService {

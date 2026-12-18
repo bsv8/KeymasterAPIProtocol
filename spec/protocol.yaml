@@ -1342,16 +1342,35 @@ schemas:
     properties:
       applicationKey:
         type: string
+      kind:
+        type: string
+      sessionId:
+        type: string
+      operationId:
+        type: string
+      cursor:
+        type: string
       limit:
         type: integer
   ConnectHistoryView:
     type: object
-    required: [events]
     properties:
       events:
         type: array
         items:
           type: object
+      sessions:
+        type: array
+        items:
+          type: object
+      operations:
+        type: array
+        items:
+          type: object
+      operation:
+        type: object
+      nextCursor:
+        type: string
   ConnectAppsView:
     type: object
     required: [applications]

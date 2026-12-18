@@ -288,11 +288,19 @@ type ConnectExecRequest struct {
 
 type ConnectHistoryListRequest struct {
 	ApplicationKey *string `json:"applicationKey,omitempty"`
+	Cursor         *string `json:"cursor,omitempty"`
+	Kind           *string `json:"kind,omitempty"`
 	Limit          *int    `json:"limit,omitempty"`
+	OperationID    *string `json:"operationId,omitempty"`
+	SessionID      *string `json:"sessionId,omitempty"`
 }
 
 type ConnectHistoryView struct {
-	Events []map[string]any `json:"events"`
+	Events     []map[string]any `json:"events,omitempty"`
+	NextCursor *string          `json:"nextCursor,omitempty"`
+	Operation  map[string]any   `json:"operation,omitempty"`
+	Operations []map[string]any `json:"operations,omitempty"`
+	Sessions   []map[string]any `json:"sessions,omitempty"`
 }
 
 type ConnectLaunchIssueRequest struct {

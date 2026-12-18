@@ -287,11 +287,19 @@ export interface ConnectExecRequest {
 
 export interface ConnectHistoryListRequest {
   applicationKey?: string;
+  cursor?: string;
+  kind?: string;
   limit?: number;
+  operationId?: string;
+  sessionId?: string;
 }
 
 export interface ConnectHistoryView {
-  events: Record<string, unknown>[];
+  events?: Record<string, unknown>[];
+  nextCursor?: string;
+  operation?: Record<string, unknown>;
+  operations?: Record<string, unknown>[];
+  sessions?: Record<string, unknown>[];
 }
 
 export interface ConnectLaunchIssueRequest {

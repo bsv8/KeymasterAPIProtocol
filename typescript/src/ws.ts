@@ -1,3 +1,4 @@
+import type { ConnectHistoryListRequest, ConnectHistoryView } from "./types.gen.js";
 import { Product, APIVersion, WSPath, MethodTimeout, KnownTopics } from "./methods.gen.js";
 import { ProtocolError, TransportError, ParseError, VersionError } from "./errors.js";
 import { defaultLimits, decodeAttachment, encodeAttachment, type Limits, type ClientInfo } from "./envelope.js";
@@ -493,11 +494,8 @@ export class KmWSClient {
   async permissionsRevoke(applicationKey: string, method: string): Promise<unknown> {
     return this.call(undefined, "connect.permissions.revoke", { applicationKey, method });
   }
-  async historyList(applicationKey?: string, limit?: number): Promise<unknown> {
-    const params: Record<string, unknown> = {};
-    if (applicationKey) params["applicationKey"] = applicationKey;
-    if (limit !== undefined) params["limit"] = limit;
-    return this.call(undefined, "connect.history.list", params);
+  async historyList(params: ConnectHistoryListRequest = {}): Promise<ConnectHistoryView> {
+    return this.call(undefined, "connect.history.list", { ...params }) as Promise<ConnectHistoryView>;
   }
   async appsList(): Promise<unknown> {
     return this.call(undefined, "connect.apps.list");

@@ -769,6 +769,9 @@ schemas:
         type: array
         items:
           type: string
+      publisherPublicKeyHex:
+        type: string
+        description: 域名服务发布者公钥（压缩公钥 hex，可选；仅用于注册报价验签，绝不取 App 请求携带值）
   Services:
     type: object
     required: [satSuppliers]

@@ -336,6 +336,7 @@ export interface DomainServer {
   id: string;
   name: string;
   network: string;
+  publisherPublicKeyHex?: string;
   suffixes?: string[];
 }
 

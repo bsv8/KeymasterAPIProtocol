@@ -333,11 +333,12 @@ type CreateTaskRequest struct {
 }
 
 type DomainServer struct {
-	BaseURL  string   `json:"baseUrl"`
-	ID       string   `json:"id"`
-	Name     string   `json:"name"`
-	Network  string   `json:"network"`
-	Suffixes []string `json:"suffixes,omitempty"`
+	BaseURL               string   `json:"baseUrl"`
+	ID                    string   `json:"id"`
+	Name                  string   `json:"name"`
+	Network               string   `json:"network"`
+	PublisherPublicKeyHex *string  `json:"publisherPublicKeyHex,omitempty"`
+	Suffixes              []string `json:"suffixes,omitempty"`
 }
 
 type EventEnvelope struct {

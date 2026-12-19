@@ -13,7 +13,7 @@ Keymaster 后台业务 API v1 的独立协议项目：现行消息规范与 Go�
 - 跨语言固定向量在工程仓 `parity/KeymasterAPIProtocol/`，
   命令为 `parity:keymaster-api-protocol`
 
-当前双语言版本为 `0.1.11`，Go 标签为 `v0.1.11`，npm 包为 `keymaster-api-protocol@0.1.11`。Go 与 TypeScript 由同一 `spec/protocol.yaml` 生成，产品应精确引用同一正式版本。
+当前双语言版本为 `0.1.12`，Go 标签为 `v0.1.12`，npm 包为 `keymaster-api-protocol@0.1.12`。Go 与 TypeScript 由同一 `spec/protocol.yaml` 生成，产品应精确引用同一正式版本。
 
 `0.1.8` 移除直播发布 `width`／`height`：单媒体节目单以 fMP4 为准，不再传输分辨率。
 

@@ -181,109 +181,65 @@ type ConnectConnectionPauseRequest struct {
 	AuthorizationID string `json:"authorizationId"`
 }
 
-type ConnectDeployment struct {
-	AppPublicKeyHex  string  `json:"appPublicKeyHex"`
-	AppVersion       string  `json:"appVersion"`
-	DeploymentID     string  `json:"deploymentId"`
-	IconURL          *string `json:"iconUrl,omitempty"`
-	Indexseedhashhex string  `json:"indexseedhashhex"`
-	Origin           *string `json:"origin,omitempty"`
-	Status           string  `json:"status"`
-}
-
-type ConnectDeploymentInstallRequest struct {
-	Indexseedhashhex string `json:"indexseedhashhex"`
-}
-
-type ConnectDeploymentInstallResponse struct {
-	AppPublicKeyHex  string `json:"appPublicKeyHex"`
-	AppVersion       string `json:"appVersion"`
-	DeploymentID     string `json:"deploymentId"`
-	Indexseedhashhex string `json:"indexseedhashhex"`
-}
-
-type ConnectDeploymentStartRequest struct {
-	DeploymentID            string  `json:"deploymentId"`
-	ExpectedAppPublicKeyHex *string `json:"expectedAppPublicKeyHex,omitempty"`
-}
-
-type ConnectDeploymentStartResponse struct {
-	AppPublicKeyHex  string  `json:"appPublicKeyHex"`
-	AppVersion       string  `json:"appVersion"`
-	DeploymentID     string  `json:"deploymentId"`
-	IconURL          *string `json:"iconUrl,omitempty"`
-	Indexseedhashhex string  `json:"indexseedhashhex"`
-	Origin           string  `json:"origin"`
-	URL              string  `json:"url"`
-}
-
-type ConnectDeploymentStopRequest struct {
-	DeploymentID string `json:"deploymentId"`
-}
-
-type ConnectDeploymentView struct {
-	Deployments []ConnectDeployment `json:"deployments"`
-}
-
-type ConnectDirectoryEntry struct {
-	AppPublicKeyHex string                       `json:"appPublicKeyHex"`
-	AppVersion      string                       `json:"appVersion"`
-	Description     *string                      `json:"description,omitempty"`
-	Favorite        bool                         `json:"favorite"`
-	Files           []ConnectDirectoryFilesEntry `json:"files"`
-	Icon            *string                      `json:"icon,omitempty"`
-	Name            *string                      `json:"name,omitempty"`
-	Selected        *ConnectDirectorySelection   `json:"selected,omitempty"`
-	URLs            []ConnectDirectoryURLEntry   `json:"urls"`
-}
-
-type ConnectDirectoryFavoriteRequest struct {
-	AppPublicKeyHex string `json:"appPublicKeyHex"`
-	Favorite        bool   `json:"favorite"`
-}
-
-type ConnectDirectoryFilesEntry struct {
-	Display          AppDisplay `json:"display"`
-	Indexseedhashhex string     `json:"indexseedhashhex"`
-	VerifiedAt       *int       `json:"verifiedAt,omitempty"`
-}
-
-type ConnectDirectoryRemoveRequest struct {
-	AppPublicKeyHex string `json:"appPublicKeyHex"`
-}
-
-type ConnectDirectorySelectRequest struct {
-	AppPublicKeyHex  string  `json:"appPublicKeyHex"`
-	Indexseedhashhex *string `json:"indexseedhashhex,omitempty"`
-	URL              *string `json:"url,omitempty"`
-}
-
-type ConnectDirectorySelection struct {
-	Indexseedhashhex *string `json:"indexseedhashhex,omitempty"`
-	URL              *string `json:"url,omitempty"`
-}
-
-type ConnectDirectoryURLEntry struct {
-	Display    AppDisplay `json:"display"`
-	Origin     string     `json:"origin"`
-	URL        string     `json:"url"`
-	VerifiedAt *int       `json:"verifiedAt,omitempty"`
-}
-
-type ConnectDirectoryView struct {
-	DeletedKeys       []string                `json:"deletedKeys,omitempty"`
-	Entries           []ConnectDirectoryEntry `json:"entries"`
-	Favorites         map[string]any          `json:"favorites,omitempty"`
-	KnownApplications map[string]any          `json:"knownApplications,omitempty"`
-}
-
 type ConnectExecRequest struct {
-	ApprovalID      *string        `json:"approvalId,omitempty"`
-	AuthorizationID *string        `json:"authorizationId,omitempty"`
-	Method          *string        `json:"method,omitempty"`
-	Origin          *string        `json:"origin,omitempty"`
-	Params          map[string]any `json:"params,omitempty"`
-	RequestID       *string        `json:"requestId,omitempty"`
+	ApprovalID           *string        `json:"approvalId,omitempty"`
+	AuthorizationID      *string        `json:"authorizationId,omitempty"`
+	Method               *string        `json:"method,omitempty"`
+	Origin               *string        `json:"origin,omitempty"`
+	Params               map[string]any `json:"params,omitempty"`
+	RequestID            *string        `json:"requestId,omitempty"`
+	SandboxInstanceID    *string        `json:"sandboxInstanceId,omitempty"`
+	UserActivationActive *bool          `json:"userActivationActive,omitempty"`
+}
+
+type ConnectFilesAbortRequest struct {
+	InstanceID string `json:"instanceId"`
+}
+
+type ConnectFilesChunkRequest struct {
+	InstanceID  string `json:"instanceId"`
+	Offset      int64  `json:"offset"`
+	SeedHashHex string `json:"seedHashHex"`
+}
+
+type ConnectFilesChunkResponse struct {
+	Complete   bool  `json:"complete"`
+	NextOffset int64 `json:"nextOffset"`
+}
+
+type ConnectFilesFinishRequest struct {
+	InstanceID string `json:"instanceId"`
+}
+
+type ConnectFilesFinishResponse struct {
+	AppPublicKeyHex     string `json:"appPublicKeyHex"`
+	InstanceID          string `json:"instanceId"`
+	ManifestSeedHashHex string `json:"manifestSeedHashHex"`
+}
+
+type ConnectFilesPrepareRequest struct {
+	InstanceID          *string `json:"instanceId,omitempty"`
+	ManifestSeedHashHex *string `json:"manifestSeedHashHex,omitempty"`
+}
+
+type ConnectFilesPrepareResponse struct {
+	AppPublicKeyHex     string                     `json:"appPublicKeyHex"`
+	AppVersion          string                     `json:"appVersion"`
+	Description         *string                    `json:"description,omitempty"`
+	EntrySeedHashHex    string                     `json:"entrySeedHashHex"`
+	ExpiresAt           int64                      `json:"expiresAt"`
+	InstanceID          string                     `json:"instanceId"`
+	ManifestSeedHashHex string                     `json:"manifestSeedHashHex"`
+	Name                *string                    `json:"name,omitempty"`
+	Resources           []ConnectFilesResourceView `json:"resources"`
+	Status              *string                    `json:"status,omitempty"`
+	Token               string                     `json:"token"`
+}
+
+type ConnectFilesResourceView struct {
+	Mime        string `json:"mime"`
+	SeedHashHex string `json:"seedHashHex"`
+	Size        int64  `json:"size"`
 }
 
 type ConnectHistoryListRequest struct {
@@ -303,8 +259,11 @@ type ConnectHistoryView struct {
 	Sessions   []map[string]any `json:"sessions,omitempty"`
 }
 
+type ConnectLaunchHistoryView struct {
+	Records []ConnectLaunchRecordView `json:"records"`
+}
+
 type ConnectLaunchIssueRequest struct {
-	DeploymentID            *string `json:"deploymentId,omitempty"`
 	ExpectedAppPublicKeyHex *string `json:"expectedAppPublicKeyHex,omitempty"`
 	Origin                  string  `json:"origin"`
 	URL                     *string `json:"url,omitempty"`
@@ -313,6 +272,23 @@ type ConnectLaunchIssueRequest struct {
 type ConnectLaunchIssueResponse struct {
 	ExpiresAt   int    `json:"expiresAt"`
 	LaunchToken string `json:"launchToken"`
+}
+
+type ConnectLaunchRecordView struct {
+	AppPublicKeyHex     string  `json:"appPublicKeyHex"`
+	AppVersion          string  `json:"appVersion"`
+	Channel             string  `json:"channel"`
+	Description         *string `json:"description,omitempty"`
+	Icon                *string `json:"icon,omitempty"`
+	LastSuccessAt       int64   `json:"lastSuccessAt"`
+	ManifestSeedHashHex *string `json:"manifestSeedHashHex,omitempty"`
+	Name                *string `json:"name,omitempty"`
+	SuccessCount        int64   `json:"successCount"`
+	URL                 *string `json:"url,omitempty"`
+}
+
+type ConnectLauncherRemoveRequest struct {
+	AppPublicKeyHex string `json:"appPublicKeyHex"`
 }
 
 type ConnectPermissionsListRequest struct {
@@ -411,71 +387,6 @@ type LivePublishFinishResult struct {
 
 type LivePublishSessionRequest struct {
 	SessionID string `json:"sessionId"`
-}
-
-type MarketAddRequest struct {
-	Indexseedhashhex *string `json:"indexseedhashhex,omitempty"`
-	URL              *string `json:"url,omitempty"`
-}
-
-type MarketConfigureRequest struct {
-	DirectoryURL string `json:"directoryUrl"`
-	Name         string `json:"name"`
-}
-
-type MarketDiscardRequest struct {
-	MarketID string `json:"marketId"`
-}
-
-type MarketManualItem struct {
-	AppPublicKeyHex  *string `json:"appPublicKeyHex,omitempty"`
-	AppVersion       *string `json:"appVersion,omitempty"`
-	Indexseedhashhex *string `json:"indexseedhashhex,omitempty"`
-	Kind             string  `json:"kind"`
-	Name             *string `json:"name,omitempty"`
-	PendingID        string  `json:"pendingId"`
-	SyncError        *string `json:"syncError,omitempty"`
-	SyncStatus       *string `json:"syncStatus,omitempty"`
-	UpdatedAt        *int64  `json:"updatedAt,omitempty"`
-	URL              *string `json:"url,omitempty"`
-	Validation       string  `json:"validation"`
-	ValidationError  *string `json:"validationError,omitempty"`
-}
-
-type MarketRecordView struct {
-	BuiltIn       bool                 `json:"builtIn"`
-	DirectoryURL  string               `json:"directoryUrl"`
-	ID            string               `json:"id"`
-	LastError     *string              `json:"lastError,omitempty"`
-	LastRejected  []MarketRejectedItem `json:"lastRejected,omitempty"`
-	LastSuccessAt int64                `json:"lastSuccessAt"`
-	Name          string               `json:"name"`
-}
-
-type MarketRejectedItem struct {
-	AppPublicKeyHex string  `json:"appPublicKeyHex"`
-	Reason          *string `json:"reason,omitempty"`
-	SourceID        string  `json:"sourceId"`
-	Status          string  `json:"status"`
-}
-
-type MarketRemoveRequest struct {
-	PendingID string `json:"pendingId"`
-}
-
-type MarketRetryRequest struct {
-	PendingID string `json:"pendingId"`
-}
-
-type MarketStateView struct {
-	AppliedMarketCount *int               `json:"appliedMarketCount,omitempty"`
-	Manual             []MarketManualItem `json:"manual"`
-	Markets            []MarketRecordView `json:"markets"`
-	Pending            []MarketManualItem `json:"pending"`
-}
-
-type MarketSyncRequest struct {
-	MarketID *string `json:"marketId,omitempty"`
 }
 
 type Ok struct {

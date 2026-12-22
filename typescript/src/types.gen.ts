@@ -180,102 +180,6 @@ export interface ConnectConnectionPauseRequest {
   authorizationId: string;
 }
 
-export interface ConnectDeployment {
-  appPublicKeyHex: string;
-  appVersion: string;
-  deploymentId: string;
-  iconUrl?: string;
-  indexseedhashhex: string;
-  origin?: string;
-  status: string;
-}
-
-export interface ConnectDeploymentInstallRequest {
-  indexseedhashhex: string;
-}
-
-export interface ConnectDeploymentInstallResponse {
-  appPublicKeyHex: string;
-  appVersion: string;
-  deploymentId: string;
-  indexseedhashhex: string;
-}
-
-export interface ConnectDeploymentStartRequest {
-  deploymentId: string;
-  expectedAppPublicKeyHex?: string;
-}
-
-export interface ConnectDeploymentStartResponse {
-  appPublicKeyHex: string;
-  appVersion: string;
-  deploymentId: string;
-  iconUrl?: string;
-  indexseedhashhex: string;
-  origin: string;
-  url: string;
-}
-
-export interface ConnectDeploymentStopRequest {
-  deploymentId: string;
-}
-
-export interface ConnectDeploymentView {
-  deployments: ConnectDeployment[];
-}
-
-export interface ConnectDirectoryEntry {
-  appPublicKeyHex: string;
-  appVersion: string;
-  description?: string;
-  favorite: boolean;
-  files: ConnectDirectoryFilesEntry[];
-  icon?: string;
-  name?: string;
-  selected?: ConnectDirectorySelection;
-  urls: ConnectDirectoryURLEntry[];
-}
-
-export interface ConnectDirectoryFavoriteRequest {
-  appPublicKeyHex: string;
-  favorite: boolean;
-}
-
-export interface ConnectDirectoryFilesEntry {
-  display: AppDisplay;
-  indexseedhashhex: string;
-  verifiedAt?: number;
-}
-
-export interface ConnectDirectoryRemoveRequest {
-  appPublicKeyHex: string;
-}
-
-export interface ConnectDirectorySelectRequest {
-  appPublicKeyHex: string;
-  indexseedhashhex?: string;
-  url?: string;
-}
-
-export interface ConnectDirectorySelection {
-  indexseedhashhex?: string;
-  url?: string;
-}
-
-export interface ConnectDirectoryURLEntry {
-  display: AppDisplay;
-  origin: string;
-  url: string;
-  verifiedAt?: number;
-}
-
-export interface ConnectDirectoryView {
-  deletedKeys?: string[];
-  entries: ConnectDirectoryEntry[];
-  favorites?: Record<string, unknown>;
-  knownApplications?: Record<string, unknown>;
-}
-
 export interface ConnectExecRequest {
   approvalId?: string;
   authorizationId?: string;
@@ -283,6 +187,58 @@ export interface ConnectExecRequest {
   origin?: string;
   params?: Record<string, unknown>;
   requestId?: string;
+  sandboxInstanceId?: string;
+  userActivationActive?: boolean;
+}
+
+export interface ConnectFilesAbortRequest {
+  instanceId: string;
+}
+
+export interface ConnectFilesChunkRequest {
+  instanceId: string;
+  offset: number;
+  seedHashHex: string;
+}
+
+export interface ConnectFilesChunkResponse {
+  complete: boolean;
+  nextOffset: number;
+}
+
+export interface ConnectFilesFinishRequest {
+  instanceId: string;
+}
+
+export interface ConnectFilesFinishResponse {
+  appPublicKeyHex: string;
+  instanceId: string;
+  manifestSeedHashHex: string;
+}
+
+export interface ConnectFilesPrepareRequest {
+  instanceId?: string;
+  manifestSeedHashHex?: string;
+}
+
+export interface ConnectFilesPrepareResponse {
+  appPublicKeyHex: string;
+  appVersion: string;
+  description?: string;
+  entrySeedHashHex: string;
+  expiresAt: number;
+  instanceId: string;
+  manifestSeedHashHex: string;
+  name?: string;
+  resources: ConnectFilesResourceView[];
+  status?: string;
+  token: string;
+}
+
+export interface ConnectFilesResourceView {
+  mime: string;
+  seedHashHex: string;
+  size: number;
 }
 
 export interface ConnectHistoryListRequest {
@@ -302,8 +258,11 @@ export interface ConnectHistoryView {
   sessions?: Record<string, unknown>[];
 }
 
+export interface ConnectLaunchHistoryView {
+  records: ConnectLaunchRecordView[];
+}
+
 export interface ConnectLaunchIssueRequest {
-  deploymentId?: string;
   expectedAppPublicKeyHex?: string;
   origin: string;
   url?: string;
@@ -312,6 +271,23 @@ export interface ConnectLaunchIssueRequest {
 export interface ConnectLaunchIssueResponse {
   expiresAt: number;
   launchToken: string;
+}
+
+export interface ConnectLaunchRecordView {
+  appPublicKeyHex: string;
+  appVersion: string;
+  channel: string;
+  description?: string;
+  icon?: string;
+  lastSuccessAt: number;
+  manifestSeedHashHex?: string;
+  name?: string;
+  successCount: number;
+  url?: string;
+}
+
+export interface ConnectLauncherRemoveRequest {
+  appPublicKeyHex: string;
 }
 
 export interface ConnectPermissionsListRequest {
@@ -410,71 +386,6 @@ export interface LivePublishFinishResult {
 
 export interface LivePublishSessionRequest {
   sessionId: string;
-}
-
-export interface MarketAddRequest {
-  indexseedhashhex?: string;
-  url?: string;
-}
-
-export interface MarketConfigureRequest {
-  directoryUrl: string;
-  name: string;
-}
-
-export interface MarketDiscardRequest {
-  marketId: string;
-}
-
-export interface MarketManualItem {
-  appPublicKeyHex?: string;
-  appVersion?: string;
-  indexseedhashhex?: string;
-  kind: string;
-  name?: string;
-  pendingId: string;
-  syncError?: string;
-  syncStatus?: string;
-  updatedAt?: number;
-  url?: string;
-  validation: string;
-  validationError?: string;
-}
-
-export interface MarketRecordView {
-  builtIn: boolean;
-  directoryUrl: string;
-  id: string;
-  lastError?: string;
-  lastRejected?: MarketRejectedItem[];
-  lastSuccessAt: number;
-  name: string;
-}
-
-export interface MarketRejectedItem {
-  appPublicKeyHex: string;
-  reason?: string;
-  sourceId: string;
-  status: string;
-}
-
-export interface MarketRemoveRequest {
-  pendingId: string;
-}
-
-export interface MarketRetryRequest {
-  pendingId: string;
-}
-
-export interface MarketStateView {
-  appliedMarketCount?: number;
-  manual: MarketManualItem[];
-  markets: MarketRecordView[];
-  pending: MarketManualItem[];
-}
-
-export interface MarketSyncRequest {
-  marketId?: string;
 }
 
 export interface Ok {

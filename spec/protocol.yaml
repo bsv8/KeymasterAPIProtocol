@@ -346,81 +346,37 @@ methods:
     result: Ok
     timeout: short
     description: 按来源隔离的对象删除
-  - name: connect.directory.list
+  - name: connect.launcher.list
     params: null
-    result: ConnectDirectoryView
+    result: ConnectLaunchHistoryView
     timeout: short
-    description: 按 App 公钥合并的本地目录；只读已归属数据，不联网、不触发市场刷新
-  - name: connect.directory.remove
-    params: ConnectDirectoryRemoveRequest
+    description: 启动历史卡片（按成功次数与最近成功时间排序）；只读本地已验证记录，不联网、不采购
+  - name: connect.launcher.remove
+    params: ConnectAppsRemoveRequest
     result: Ok
     timeout: short
-    description: 用户手动删除应用（App 公钥）；写入删除标记阻止来源插件重放恢复
-  - name: connect.directory.favorite
-    params: ConnectDirectoryFavoriteRequest
+    description: 从启动器移除应用卡片（仅移除展示、入口与频次）；保留版本下限、许可、操作历史与资金记录
+  - name: connect.files.prepare
+    params: ConnectFilesPrepareRequest
+    result: ConnectFilesPrepareResponse
+    timeout: long
+    description: 准备 Files 沙箱实例：验证应用单、执行版本下限检查、完整获取并校验启动资源（本地优先，缺失走 BitFS 采购）；不启动代码
+  - name: connect.files.chunk
+    params: ConnectFilesChunkRequest
+    result: ConnectFilesChunkResponse
+    timeout: short
+    description: 按偏移分片读取已验证启动资源的字节（二进制附件，单片上限内）；实例绑定、校验回收由后台负责
+  - name: connect.files.finish
+    params: ConnectFilesFinishRequest
+    result: ConnectFilesFinishResponse
+    timeout: short
+    description: 标记实例文件已全部交接，开放沙箱实例的 Connect 身份绑定；此前不得执行入口
+  - name: connect.files.abort
+    params: ConnectFilesAbortRequest
     result: Ok
     timeout: short
-    description: 收藏只在本机保存并置顶，不上传市场
-  - name: connect.directory.select
-    params: ConnectDirectorySelectRequest
-    result: Ok
-    timeout: short
-    description: 保存本机明确选择的 URL 或 Files 入口，来源更新不覆盖
-  - name: connect.market.state
-    params: null
-    result: MarketStateView
-    timeout: short
-    description: 市场列表与各自同步记录、手工来源与待验证项；只读本地数据
-  - name: connect.market.sync
-    params: MarketSyncRequest
-    result: MarketStateView
-    timeout: long
-    description: 手动市场同步；携带 marketId 只刷新该市场，省略刷新全部市场。拉取完整目录后按来源批次写入 Connect 目录，逐 App 返回结果
-  - name: connect.market.configure
-    params: MarketConfigureRequest
-    result: MarketStateView
-    timeout: short
-    description: 登记第三方市场（名称与完整目录 URL）；同一目录地址只登记一次，登记后自动首拉一次
-  - name: connect.market.discard
-    params: MarketDiscardRequest
-    result: MarketStateView
-    timeout: long
-    description: 移除第三方市场；先向 Connect 提交该来源全部失效（可重试），在途请求取消，内置市场不可移除
-  - name: connect.market.add
-    params: MarketAddRequest
-    result: MarketStateView
-    timeout: long
-    description: 添加手工来源待验证项；URL 验签或 Files 整包验证通过后才提交目录
-  - name: connect.market.remove
-    params: MarketRemoveRequest
-    result: MarketStateView
-    timeout: short
-    description: 移除手工来源或待验证项；已同步来源先向 Connect 提交失效
-  - name: connect.market.retry
-    params: MarketRetryRequest
-    result: MarketStateView
-    timeout: long
-    description: 重试验证或同步；手工提交直达 Connect，不经市场拉取
-  - name: connect.deployment.install
-    params: ConnectDeploymentInstallRequest
-    result: ConnectDeploymentInstallResponse
-    timeout: long
-    description: Files 部署安装：按 indexseedhashhex 从独立文件源下载、验证全部文件后原子转为不可变部署目录；不启动服务不登记来源
-  - name: connect.deployment.start
-    params: ConnectDeploymentStartRequest
-    result: ConnectDeploymentStartResponse
-    timeout: short
-    description: 启动已验证部署：分配 loopback 端口并登记 deploymentId + 本地 origin + App 公钥 + indexseedhashhex + 运行代际
-  - name: connect.deployment.stop
-    params: ConnectDeploymentStopRequest
-    result: Ok
-    timeout: short
-    description: 停止部署：撤销部署绑定、令牌和连接；端口转给另一 App 后旧登记不可用
-  - name: connect.deployment.list
-    params: null
-    result: ConnectDeploymentView
-    timeout: short
-    description: 已验证部署登记列表
+    description: 放弃未完成的 Files 实例：使绑定失效并回收传输状态，不影响已完成采购与文件仓内容
+
 errors:
   - code: BAD_REQUEST
     description: 请求非法（参数缺失/类型错误/未知主题/附件违规）
@@ -1453,17 +1409,22 @@ schemas:
         type: string
       authorizationId:
         type: string
+      sandboxInstanceId:
+        type: string
+        description: 宿主内部字段（仅 CLI Web 宿主设置）：沙箱实例 ID；App 参数不能自报，后台以实例登记为准
+      userActivationActive:
+        type: boolean
+        description: 宿主内部字段：本次投递的浏览器用户激活结论（MessageEvent.userActivation 非空时为其 isActive；浏览器未提供证明时省略）
   ConnectLaunchIssueRequest:
     type: object
     required: [origin]
+    description: URL 钱包主动启动令牌：绑定精确来源与期望 App 公钥（手输 URL 可省略，此时仅临时合并，验明身份后与 Files 统一仲裁）。Files 启动不使用本令牌。
     properties:
       origin:
         type: string
       url:
         type: string
       expectedAppPublicKeyHex:
-        type: string
-      deploymentId:
         type: string
   ConnectLaunchIssueResponse:
     type: object
@@ -1600,38 +1561,10 @@ schemas:
         type: string
       icon:
         type: string
-  ConnectDirectoryUrlEntry:
+  ConnectLaunchRecordView:
     type: object
-    required: [url, origin, display]
-    properties:
-      display:
-        $ref: '#/components/schemas/AppDisplay'
-      url:
-        type: string
-      origin:
-        type: string
-      verifiedAt:
-        type: integer
-  ConnectDirectoryFilesEntry:
-    type: object
-    required: [indexseedhashhex, display]
-    properties:
-      display:
-        $ref: '#/components/schemas/AppDisplay'
-      indexseedhashhex:
-        type: string
-      verifiedAt:
-        type: integer
-  ConnectDirectorySelection:
-    type: object
-    properties:
-      url:
-        type: string
-      indexseedhashhex:
-        type: string
-  ConnectDirectoryEntry:
-    type: object
-    required: [appVersion, appPublicKeyHex, urls, files, favorite]
+    required: [appVersion, appPublicKeyHex, channel, successCount, lastSuccessAt]
+    description: 启动器一张卡：同公钥已成功使用过的最高版本完整资料（不拼接其他版本）；channel 为该版本默认渠道
     properties:
       appVersion:
         type: string
@@ -1644,276 +1577,131 @@ schemas:
         type: string
       icon:
         type: string
-      urls:
-        type: array
-        items:
-          $ref: '#/components/schemas/ConnectDirectoryUrlEntry'
-      files:
-        type: array
-        items:
-          $ref: '#/components/schemas/ConnectDirectoryFilesEntry'
-      favorite:
-        type: boolean
-      selected:
-        $ref: '#/components/schemas/ConnectDirectorySelection'
-  ConnectDirectoryView:
-    type: object
-    required: [entries]
-    properties:
-      entries:
-        type: array
-        items:
-          $ref: '#/components/schemas/ConnectDirectoryEntry'
-      knownApplications:
-        type: object
-        description: 已验证 App 公钥到展示资料的映射（来自连接与使用记录）；仅展示资料，不授予可启动入口或权限；已删除的 App 不在此投影中
-      favorites:
-        type: object
-        description: App 公钥到 true 的收藏映射，包含没有可启动入口的历史 App
-      deletedKeys:
-        type: array
-        items:
-          type: string
-        description: 用户手动删除的 App 公钥；已删除的 App 不进入目录展示（含历史投影），新的已验证连接恢复管理资格
-  ConnectDirectoryRemoveRequest:
-    type: object
-    required: [appPublicKeyHex]
-    description: 用户手动删除应用；待验证项归 connect.market.remove
-    properties:
-      appPublicKeyHex:
+        description: URL 渠道图标地址；Files 渠道为空（图标内嵌应用单）
+      channel:
         type: string
-  MarketAddRequest:
-    type: object
-    description: url 与 indexseedhashhex 必须严格二选一；名称等展示资料取自验签后的发布，不接受手填
-    properties:
+        description: url | files（同版本默认渠道 = 上次成功渠道）
       url:
         type: string
-      indexseedhashhex:
+        description: URL 渠道完整入口（仅 channel 首选或同版本 URL 可用时给出可启动地址）
+      manifestSeedHashHex:
         type: string
-  MarketRemoveRequest:
-    type: object
-    required: [pendingId]
-    properties:
-      pendingId:
-        type: string
-  MarketRetryRequest:
-    type: object
-    required: [pendingId]
-    properties:
-      pendingId:
-        type: string
-  MarketRejectedItem:
-    type: object
-    required: [sourceId, appPublicKeyHex, status]
-    properties:
-      sourceId:
-        type: string
-      appPublicKeyHex:
-        type: string
-      status:
-        type: string
-      reason:
-        type: string
-  MarketManualItem:
-    type: object
-    required: [pendingId, kind, validation]
-    properties:
-      pendingId:
-        type: string
-      kind:
-        type: string
-        description: url 或 files
-      url:
-        type: string
-      indexseedhashhex:
-        type: string
-      validation:
-        type: string
-        description: pending、failed 或 verified
-      validationError:
-        type: string
-      syncStatus:
-        type: string
-        description: unsynced、synced、sync-failed 或 lower-version
-      syncError:
-        type: string
-      name:
-        type: string
-      appVersion:
-        type: string
-      appPublicKeyHex:
-        type: string
-      updatedAt:
+        description: Files 渠道应用单 Seed Hash（同版本 Files 可用时给出）
+      successCount:
         type: integer
         format: int64
-  MarketRecordView:
-    type: object
-    required: [id, name, directoryUrl, builtIn, lastSuccessAt]
-    properties:
-      id:
-        type: string
-        description: 市场持久 ID，也是 Connect 的来源关联键；内置市场固定 market-default
-      name:
-        type: string
-      directoryUrl:
-        type: string
-        description: 完整目录 URL；第三方可使用任何路径或静态托管 JSON
-      builtIn:
-        type: boolean
       lastSuccessAt:
         type: integer
         format: int64
-        description: 该市场上次成功同步时间；0 表示尚未成功
-      lastError:
-        type: string
-        description: 该市场上次失败原因；空表示无
-      lastRejected:
+  ConnectLaunchHistoryView:
+    type: object
+    required: [records]
+    properties:
+      records:
         type: array
         items:
-          $ref: '#/components/schemas/MarketRejectedItem'
-  MarketStateView:
-    type: object
-    required: [markets, pending, manual]
-    properties:
-      markets:
-        type: array
-        items:
-          $ref: '#/components/schemas/MarketRecordView'
-      pending:
-        type: array
-        items:
-          $ref: '#/components/schemas/MarketManualItem'
-      manual:
-        type: array
-        items:
-          $ref: '#/components/schemas/MarketManualItem'
-      appliedMarketCount:
-        type: integer
-        description: 全部市场已应用条目总数
-  MarketSyncRequest:
-    type: object
-    description: 省略 marketId 刷新全部市场；同一市场的并发刷新共用在途任务
-    properties:
-      marketId:
-        type: string
-  MarketConfigureRequest:
-    type: object
-    required: [name, directoryUrl]
-    description: 登记第三方市场；同一完整目录地址只登记一次，新市场分配新 ID
-    properties:
-      name:
-        type: string
-      directoryUrl:
-        type: string
-  MarketDiscardRequest:
-    type: object
-    required: [marketId]
-    properties:
-      marketId:
-        type: string
-  ConnectDirectoryFavoriteRequest:
-    type: object
-    required: [appPublicKeyHex, favorite]
-    properties:
-      appPublicKeyHex:
-        type: string
-      favorite:
-        type: boolean
-  ConnectDirectorySelectRequest:
+          $ref: '#/components/schemas/ConnectLaunchRecordView'
+  ConnectLauncherRemoveRequest:
     type: object
     required: [appPublicKeyHex]
-    description: url 与 indexseedhashhex 严格二选一，只能选择条目内已有入口
+    description: 从启动器移除卡片（展示、入口与频次）；保留版本下限、许可、操作历史与资金责任
     properties:
       appPublicKeyHex:
         type: string
-      url:
-        type: string
-      indexseedhashhex:
-        type: string
-  ConnectDeploymentInstallRequest:
+  ConnectFilesResourceView:
     type: object
-    required: [indexseedhashhex]
+    required: [seedHashHex, mime, size]
     properties:
-      indexseedhashhex:
+      seedHashHex:
         type: string
-        description: Files 发布的内容入口；从独立可用文件源下载验证
-  ConnectDeploymentInstallResponse:
+      mime:
+        type: string
+      size:
+        type: integer
+        format: int64
+  ConnectFilesPrepareRequest:
     type: object
-    required: [appVersion, deploymentId, appPublicKeyHex, indexseedhashhex]
+    description: 内容模式附带应用单二进制附件；哈希模式只传 manifestSeedHashHex；接管已准备实例只传 instanceId（不重新取单/取件）。三者按优先级互斥。
     properties:
+      manifestSeedHashHex:
+        type: string
+      instanceId:
+        type: string
+  ConnectFilesPrepareResponse:
+    type: object
+    required: [instanceId, token, appPublicKeyHex, appVersion, manifestSeedHashHex, entrySeedHashHex, resources, expiresAt]
+    properties:
+      instanceId:
+        type: string
+      token:
+        type: string
+        description: 沙箱引导页一次性交接令牌（与实例绑定，装配后失效）
+      appPublicKeyHex:
+        type: string
       appVersion:
         type: string
-        description: 已验证发布版本，大.中.小三段整数
-      deploymentId:
+      name:
         type: string
-      appPublicKeyHex:
+      description:
         type: string
-      indexseedhashhex:
+      manifestSeedHashHex:
         type: string
-  ConnectDeploymentStartRequest:
-    type: object
-    required: [deploymentId]
-    properties:
-      deploymentId:
+      entrySeedHashHex:
         type: string
-      expectedAppPublicKeyHex:
-        type: string
-        description: 目录启动传 App 公钥；独立启动省略，沿用原有整包验证
-  ConnectDeploymentStartResponse:
-    type: object
-    required: [appVersion, deploymentId, origin, url, appPublicKeyHex, indexseedhashhex]
-    properties:
-      appVersion:
-        type: string
-        description: 已验证发布版本，大.中.小三段整数
-      iconUrl:
-        type: string
-        description: 仅运行时从已验证清单按图标 seed 映射的本地 URL
-      deploymentId:
-        type: string
-      url:
-        type: string
-      origin:
-        type: string
-        description: 分配的 loopback 本地来源；端口复用时旧绑定失效
-      appPublicKeyHex:
-        type: string
-      indexseedhashhex:
-        type: string
-  ConnectDeploymentStopRequest:
-    type: object
-    required: [deploymentId]
-    properties:
-      deploymentId:
-        type: string
-  ConnectDeployment:
-    type: object
-    required: [appVersion, deploymentId, appPublicKeyHex, indexseedhashhex, status]
-    properties:
-      appVersion:
-        type: string
-        description: 已验证发布版本，大.中.小三段整数
-      iconUrl:
-        type: string
-      deploymentId:
-        type: string
-      appPublicKeyHex:
-        type: string
-      origin:
-        type: string
-      indexseedhashhex:
-        type: string
-      status:
-        type: string
-        description: installed | serving | stopped
-  ConnectDeploymentView:
-    type: object
-    required: [deployments]
-    properties:
-      deployments:
+      resources:
         type: array
         items:
-          $ref: '#/components/schemas/ConnectDeployment'
+          $ref: '#/components/schemas/ConnectFilesResourceView'
+      expiresAt:
+        type: integer
+        format: int64
+      status:
+        type: string
+        description: 实例处置状态；prepared=本次请求为首次创建者（可建视图），focused=同实例已在运行（宿主不得新建沙箱、不下发令牌）
+  ConnectFilesChunkRequest:
+    type: object
+    required: [instanceId, seedHashHex, offset]
+    properties:
+      instanceId:
+        type: string
+      seedHashHex:
+        type: string
+      offset:
+        type: integer
+        format: int64
+  ConnectFilesChunkResponse:
+    type: object
+    required: [nextOffset, complete]
+    description: 字节内容在二进制附件中；complete 表示该资源已全部送出
+    properties:
+      nextOffset:
+        type: integer
+        format: int64
+      complete:
+        type: boolean
+  ConnectFilesFinishRequest:
+    type: object
+    required: [instanceId]
+    properties:
+      instanceId:
+        type: string
+  ConnectFilesFinishResponse:
+    type: object
+    required: [instanceId, appPublicKeyHex, manifestSeedHashHex]
+    properties:
+      instanceId:
+        type: string
+      appPublicKeyHex:
+        type: string
+      manifestSeedHashHex:
+        type: string
+  ConnectFilesAbortRequest:
+    type: object
+    required: [instanceId]
+    properties:
+      instanceId:
+        type: string
+
   PluginUnitView:
     type: object
     required: [pluginId, unitId, instanceId]

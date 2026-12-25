@@ -28,7 +28,7 @@ const (
 	MethodConnectHistoryList       = "connect.history.list"       // params=ConnectHistoryListRequest result=ConnectHistoryView timeout=short
 	MethodConnectLaunchIssue       = "connect.launch.issue"       // params=ConnectLaunchIssueRequest result=ConnectLaunchIssueResponse timeout=short
 	MethodConnectLauncherList      = "connect.launcher.list"      // params=nil result=ConnectLaunchHistoryView timeout=short
-	MethodConnectLauncherRemove    = "connect.launcher.remove"    // params=ConnectAppsRemoveRequest result=Ok timeout=short
+	MethodConnectLauncherRemove    = "connect.launcher.remove"    // params=ConnectLauncherRemoveRequest result=Ok timeout=short
 	MethodConnectPermissionsList   = "connect.permissions.list"   // params=ConnectPermissionsListRequest result=ConnectPermissionsView timeout=short
 	MethodConnectPermissionsRevoke = "connect.permissions.revoke" // params=ConnectPermissionsRevokeRequest result=Ok timeout=short
 	MethodConnectRequestExec       = "connect.request.exec"       // params=ConnectExecRequest result=JsonValue timeout=connect
@@ -156,7 +156,7 @@ var MethodParams = map[string]string{
 	"connect.history.list":       "ConnectHistoryListRequest",
 	"connect.launch.issue":       "ConnectLaunchIssueRequest",
 	"connect.launcher.list":      "null",
-	"connect.launcher.remove":    "ConnectAppsRemoveRequest",
+	"connect.launcher.remove":    "ConnectLauncherRemoveRequest",
 	"connect.permissions.list":   "ConnectPermissionsListRequest",
 	"connect.permissions.revoke": "ConnectPermissionsRevokeRequest",
 	"connect.request.exec":       "ConnectExecRequest",

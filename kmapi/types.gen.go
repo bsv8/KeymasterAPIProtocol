@@ -264,9 +264,7 @@ type ConnectLaunchHistoryView struct {
 }
 
 type ConnectLaunchIssueRequest struct {
-	ExpectedAppPublicKeyHex *string `json:"expectedAppPublicKeyHex,omitempty"`
-	Origin                  string  `json:"origin"`
-	URL                     *string `json:"url,omitempty"`
+	RecordID string `json:"recordId"`
 }
 
 type ConnectLaunchIssueResponse struct {
@@ -275,20 +273,23 @@ type ConnectLaunchIssueResponse struct {
 }
 
 type ConnectLaunchRecordView struct {
-	AppPublicKeyHex     string  `json:"appPublicKeyHex"`
-	AppVersion          string  `json:"appVersion"`
-	Channel             string  `json:"channel"`
+	AppPublicKeyHex     *string `json:"appPublicKeyHex,omitempty"`
+	AppVersion          *string `json:"appVersion,omitempty"`
+	BuiltinID           *string `json:"builtinId,omitempty"`
+	Channel             *string `json:"channel,omitempty"`
 	Description         *string `json:"description,omitempty"`
 	Icon                *string `json:"icon,omitempty"`
+	ID                  string  `json:"id"`
 	LastSuccessAt       int64   `json:"lastSuccessAt"`
 	ManifestSeedHashHex *string `json:"manifestSeedHashHex,omitempty"`
 	Name                *string `json:"name,omitempty"`
 	SuccessCount        int64   `json:"successCount"`
+	Type                string  `json:"type"`
 	URL                 *string `json:"url,omitempty"`
 }
 
 type ConnectLauncherRemoveRequest struct {
-	AppPublicKeyHex string `json:"appPublicKeyHex"`
+	ID string `json:"id"`
 }
 
 type ConnectPermissionsListRequest struct {

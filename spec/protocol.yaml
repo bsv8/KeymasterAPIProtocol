@@ -352,10 +352,10 @@ methods:
     timeout: short
     description: 启动历史卡片（按成功次数与最近成功时间排序）；只读本地已验证记录，不联网、不采购
   - name: connect.launcher.remove
-    params: ConnectAppsRemoveRequest
+    params: ConnectLauncherRemoveRequest
     result: Ok
     timeout: short
-    description: 从启动器移除应用卡片（仅移除展示、入口与频次）；保留版本下限、许可、操作历史与资金记录
+    description: 完整删除已登记的非内置 App（撤销授权并清除其数据与版本下限；内置 App 拒绝；系统支付与文件保留）
   - name: connect.files.prepare
     params: ConnectFilesPrepareRequest
     result: ConnectFilesPrepareResponse
@@ -1417,15 +1417,12 @@ schemas:
         description: 宿主内部字段：本次投递的浏览器用户激活结论（MessageEvent.userActivation 非空时为其 isActive；浏览器未提供证明时省略）
   ConnectLaunchIssueRequest:
     type: object
-    required: [origin]
-    description: URL 钱包主动启动令牌：绑定精确来源与期望 App 公钥（手输 URL 可省略，此时仅临时合并，验明身份后与 Files 统一仲裁）。Files 启动不使用本令牌。
+    required: [recordId]
+    description: URL 钱包主动启动令牌：按本地 App 记录标识解析可信目标（入口、来源与期望公钥由后台复核行得到，不接受页面自报 URL）。Files 启动不使用本令牌。
     properties:
-      origin:
+      recordId:
         type: string
-      url:
-        type: string
-      expectedAppPublicKeyHex:
-        type: string
+        description: App 表本地稳定标识
   ConnectLaunchIssueResponse:
     type: object
     required: [launchToken, expiresAt]
@@ -1563,14 +1560,25 @@ schemas:
         type: string
   ConnectLaunchRecordView:
     type: object
-    required: [appVersion, appPublicKeyHex, channel, successCount, lastSuccessAt]
-    description: 启动器一张卡：同公钥已成功使用过的最高版本完整资料（不拼接其他版本）；channel 为该版本默认渠道
+    required: [id, type, successCount, lastSuccessAt]
+    description: 启动器一张卡：系统内置项或同公钥已成功使用过的最高版本完整资料（不拼接其他版本）；channel 为该版本默认渠道；未绑定内置项无公钥、版本与渠道
     properties:
+      id:
+        type: string
+        description: 本地稳定标识（当前钱包/网络内唯一，绑定前后不变）
+      type:
+        type: string
+        enum: [builtin, used]
+        description: builtin 为系统内置（禁止删除），used 为使用过的 App（允许完整删除）
+      builtinId:
+        type: string
+        description: 内置固定标识（仅 type=builtin 时给出）
       appVersion:
         type: string
-        description: 已验证发布版本，大.中.小三段整数
+        description: 已验证发布版本，大.中.小三段整数；未绑定内置项缺省
       appPublicKeyHex:
         type: string
+        description: 已验证 App 公钥；未绑定内置项缺省
       name:
         type: string
       description:
@@ -1580,10 +1588,10 @@ schemas:
         description: URL 渠道图标地址；Files 渠道为空（图标内嵌应用单）
       channel:
         type: string
-        description: url | files（同版本默认渠道 = 上次成功渠道）
+        description: url | files（同版本默认渠道 = 上次成功渠道）；未绑定内置项缺省
       url:
         type: string
-        description: URL 渠道完整入口（仅 channel 首选或同版本 URL 可用时给出可启动地址）
+        description: URL 渠道完整入口（已验证记录给出签名入口；未绑定内置项给出配置入口；同版本 URL 可用时给出可启动地址）
       manifestSeedHashHex:
         type: string
         description: Files 渠道应用单 Seed Hash（同版本 Files 可用时给出）
@@ -1603,11 +1611,12 @@ schemas:
           $ref: '#/components/schemas/ConnectLaunchRecordView'
   ConnectLauncherRemoveRequest:
     type: object
-    required: [appPublicKeyHex]
-    description: 从启动器移除卡片（展示、入口与频次）；保留版本下限、许可、操作历史与资金责任
+    required: [id]
+    description: 按本地标识完整删除已登记的非内置 App：后台复核行类型与归属后撤销授权、失效令牌并清除 App 数据与版本下限；内置项（含未绑定）拒绝；系统支付、交易与 MSFile 保留
     properties:
-      appPublicKeyHex:
+      id:
         type: string
+        description: App 表本地稳定标识
   ConnectFilesResourceView:
     type: object
     required: [seedHashHex, mime, size]

@@ -263,9 +263,7 @@ export interface ConnectLaunchHistoryView {
 }
 
 export interface ConnectLaunchIssueRequest {
-  expectedAppPublicKeyHex?: string;
-  origin: string;
-  url?: string;
+  recordId: string;
 }
 
 export interface ConnectLaunchIssueResponse {
@@ -274,20 +272,23 @@ export interface ConnectLaunchIssueResponse {
 }
 
 export interface ConnectLaunchRecordView {
-  appPublicKeyHex: string;
-  appVersion: string;
-  channel: string;
+  appPublicKeyHex?: string;
+  appVersion?: string;
+  builtinId?: string;
+  channel?: string;
   description?: string;
   icon?: string;
+  id: string;
   lastSuccessAt: number;
   manifestSeedHashHex?: string;
   name?: string;
   successCount: number;
+  type: string;
   url?: string;
 }
 
 export interface ConnectLauncherRemoveRequest {
-  appPublicKeyHex: string;
+  id: string;
 }
 
 export interface ConnectPermissionsListRequest {

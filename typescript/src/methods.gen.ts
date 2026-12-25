@@ -26,7 +26,7 @@ export const MethodConnectFilesPrepare = "connect.files.prepare"; // params=Conn
 export const MethodConnectHistoryList = "connect.history.list"; // params=ConnectHistoryListRequest result=ConnectHistoryView timeout=short
 export const MethodConnectLaunchIssue = "connect.launch.issue"; // params=ConnectLaunchIssueRequest result=ConnectLaunchIssueResponse timeout=short
 export const MethodConnectLauncherList = "connect.launcher.list"; // params=null result=ConnectLaunchHistoryView timeout=short
-export const MethodConnectLauncherRemove = "connect.launcher.remove"; // params=ConnectAppsRemoveRequest result=Ok timeout=short
+export const MethodConnectLauncherRemove = "connect.launcher.remove"; // params=ConnectLauncherRemoveRequest result=Ok timeout=short
 export const MethodConnectPermissionsList = "connect.permissions.list"; // params=ConnectPermissionsListRequest result=ConnectPermissionsView timeout=short
 export const MethodConnectPermissionsRevoke = "connect.permissions.revoke"; // params=ConnectPermissionsRevokeRequest result=Ok timeout=short
 export const MethodConnectRequestExec = "connect.request.exec"; // params=ConnectExecRequest result=JsonValue timeout=connect
@@ -151,7 +151,7 @@ export const MethodParams: Record<string, string> = {
   "connect.history.list": "ConnectHistoryListRequest",
   "connect.launch.issue": "ConnectLaunchIssueRequest",
   "connect.launcher.list": "null",
-  "connect.launcher.remove": "ConnectAppsRemoveRequest",
+  "connect.launcher.remove": "ConnectLauncherRemoveRequest",
   "connect.permissions.list": "ConnectPermissionsListRequest",
   "connect.permissions.revoke": "ConnectPermissionsRevokeRequest",
   "connect.request.exec": "ConnectExecRequest",

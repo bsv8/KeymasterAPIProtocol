@@ -156,6 +156,11 @@ methods:
     result: JsonValue
     timeout: short
     description: 刷新 catalog；单根返回原生报告直通，多根返回 refreshed 数组
+  - name: sell.sessions.list
+    params: null
+    result: SellSessionsView
+    timeout: short
+    description: 售卖会话历史（按会话分组，含会话内交付记录与报价金额；只读，不含本机绝对路径）
   - name: settings.get
     params: null
     result: Settings
@@ -627,6 +632,65 @@ schemas:
         type: array
         items:
           $ref: '#/components/schemas/FileView'
+  SellDeliveryView:
+    type: object
+    required: [id, kind, state, deliveredAt]
+    properties:
+      id:
+        type: string
+      kind:
+        type: string
+      state:
+        type: string
+      deliveredAt:
+        type: integer
+        format: int64
+      contentBytes:
+        type: integer
+        format: uint64
+  SellSessionView:
+    type: object
+    required: [sessionId, seedHash, relativePath, createdAt, expiresAt, state, maxBlocksPerBatch, seedPrice, blockPrice, tailPrice, poolAmount, deliveries]
+    properties:
+      sessionId:
+        type: string
+      seedHash:
+        type: string
+      rootId:
+        type: string
+      relativePath:
+        type: string
+      createdAt:
+        type: integer
+        format: int64
+      expiresAt:
+        type: integer
+        format: int64
+      state:
+        type: string
+      maxBlocksPerBatch:
+        type: integer
+        format: uint64
+      seedPrice:
+        type: string
+      blockPrice:
+        type: string
+      tailPrice:
+        type: string
+      poolAmount:
+        type: string
+      deliveries:
+        type: array
+        items:
+          $ref: '#/components/schemas/SellDeliveryView'
+  SellSessionsView:
+    type: object
+    required: [sessions]
+    properties:
+      sessions:
+        type: array
+        items:
+          $ref: '#/components/schemas/SellSessionView'
   BrowseEntry:
     type: object
     required: [name, path]

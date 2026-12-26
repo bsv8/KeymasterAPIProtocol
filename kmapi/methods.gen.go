@@ -49,6 +49,7 @@ const (
 	MethodRootsList                = "roots.list"                 // params=nil result=RootsView timeout=short
 	MethodRootsRemove              = "roots.remove"               // params=RootRemoveRequest result=RevisionedOk timeout=short
 	MethodRootsSetDefault          = "roots.setDefault"           // params=SetDefaultRootRequest result=RevisionedOk timeout=short
+	MethodSellSessionsList         = "sell.sessions.list"         // params=nil result=SellSessionsView timeout=short
 	MethodSettingsArbitrationList  = "settings.arbitration.list"  // params=nil result=ArbitrationServicesView timeout=short
 	MethodSettingsArbitrationTest  = "settings.arbitration.test"  // params=ArbitrationTestRequest result=ArbitrationConnectionStatus timeout=long
 	MethodSettingsGet              = "settings.get"               // params=nil result=Settings timeout=short
@@ -113,6 +114,7 @@ var MethodTimeout = map[string]string{
 	"roots.list":                 "short",
 	"roots.remove":               "short",
 	"roots.setDefault":           "short",
+	"sell.sessions.list":         "short",
 	"settings.arbitration.list":  "short",
 	"settings.arbitration.test":  "long",
 	"settings.get":               "short",
@@ -177,6 +179,7 @@ var MethodParams = map[string]string{
 	"roots.list":                 "null",
 	"roots.remove":               "RootRemoveRequest",
 	"roots.setDefault":           "SetDefaultRootRequest",
+	"sell.sessions.list":         "null",
 	"settings.arbitration.list":  "null",
 	"settings.arbitration.test":  "ArbitrationTestRequest",
 	"settings.get":               "null",
@@ -241,6 +244,7 @@ var MethodResult = map[string]string{
 	"roots.list":                 "RootsView",
 	"roots.remove":               "RevisionedOk",
 	"roots.setDefault":           "RevisionedOk",
+	"sell.sessions.list":         "SellSessionsView",
 	"settings.arbitration.list":  "ArbitrationServicesView",
 	"settings.arbitration.test":  "ArbitrationConnectionStatus",
 	"settings.get":               "Settings",

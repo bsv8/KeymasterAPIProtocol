@@ -505,6 +505,34 @@ export interface SchedulerUpdate {
   totalSeats?: number;
 }
 
+export interface SellDeliveryView {
+  contentBytes?: number;
+  deliveredAt: number;
+  id: string;
+  kind: string;
+  state: string;
+}
+
+export interface SellSessionView {
+  blockPrice: string;
+  createdAt: number;
+  deliveries: SellDeliveryView[];
+  expiresAt: number;
+  maxBlocksPerBatch: number;
+  poolAmount: string;
+  relativePath: string;
+  rootId?: string;
+  seedHash: string;
+  seedPrice: string;
+  sessionId: string;
+  state: string;
+  tailPrice: string;
+}
+
+export interface SellSessionsView {
+  sessions: SellSessionView[];
+}
+
 export interface ServerDefaults {
   arbiterPublicKeys?: string[];
   collector: CollectorSettings;

@@ -506,6 +506,34 @@ type SchedulerUpdate struct {
 	TotalSeats            *int    `json:"totalSeats,omitempty"`
 }
 
+type SellDeliveryView struct {
+	ContentBytes *uint64 `json:"contentBytes,omitempty"`
+	DeliveredAt  int64   `json:"deliveredAt"`
+	ID           string  `json:"id"`
+	Kind         string  `json:"kind"`
+	State        string  `json:"state"`
+}
+
+type SellSessionView struct {
+	BlockPrice        string             `json:"blockPrice"`
+	CreatedAt         int64              `json:"createdAt"`
+	Deliveries        []SellDeliveryView `json:"deliveries"`
+	ExpiresAt         int64              `json:"expiresAt"`
+	MaxBlocksPerBatch uint64             `json:"maxBlocksPerBatch"`
+	PoolAmount        string             `json:"poolAmount"`
+	RelativePath      string             `json:"relativePath"`
+	RootID            *string            `json:"rootId,omitempty"`
+	SeedHash          string             `json:"seedHash"`
+	SeedPrice         string             `json:"seedPrice"`
+	SessionID         string             `json:"sessionId"`
+	State             string             `json:"state"`
+	TailPrice         string             `json:"tailPrice"`
+}
+
+type SellSessionsView struct {
+	Sessions []SellSessionView `json:"sessions"`
+}
+
 type ServerDefaults struct {
 	ArbiterPublicKeys             []string          `json:"arbiterPublicKeys,omitempty"`
 	Collector                     CollectorSettings `json:"collector"`

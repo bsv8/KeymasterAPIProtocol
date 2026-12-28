@@ -13,7 +13,9 @@ Keymaster 后台业务 API v1 的独立协议项目：现行消息规范与 Go�
 - 跨语言固定向量在工程仓 `parity/KeymasterAPIProtocol/`，
   命令为 `parity:keymaster-api-protocol`
 
-当前双语言版本为 `0.3.0`，Go 标签为 `v0.3.0`，npm 包为 `keymaster-api-protocol@0.3.0`。
+当前双语言版本为 `0.4.0`，Go 标签为 `v0.4.0`，npm 包为 `keymaster-api-protocol@0.4.0`。
+
+`0.4.0` 新增链上供应商设置：`Settings.chainRoutes`／`SettingsUpdate.chainRoutes` 双网每行供应商选择，`settings.chain.list` 能力目录，`settings.chain.probeRow` 单行测速（只测一行、daemon 出口、不改变已选供应商）。
 
 `0.3.0` 新增 `sell.sessions.list` 售卖会话历史：只读按会话返回会话内交付（免费池外交付、付费待付款、付费已收款）与 Kind1 报价金额（种子价／块价／末项价，解析失败为空串），池金额由开池资金交易中池输出得出（无池时为空）；仅返回根目录相对路径。
 

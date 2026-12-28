@@ -186,6 +186,16 @@ methods:
     result: Settings
     timeout: short
     description: 恢复普通参数；不删 App 数据
+  - name: settings.chain.list
+    params: null
+    result: ChainCatalogView
+    timeout: short
+    description: 链上供应商能力目录（双网矩阵行列、每格目录状态与当前已保存路由）；只读，不触发探测
+  - name: settings.chain.probeRow
+    params: ChainProbeRequest
+    result: ChainProbeResult
+    timeout: long
+    description: 单行测速；只接受一个明确网络与一个 API，按能力行枚举本行全部供应商从 daemon 出口比较，不改变已选供应商、不发送有效交易
   - name: plugins.inspect
     params: null
     result: PluginsInspectView
@@ -772,6 +782,152 @@ schemas:
     properties:
       connected:
         type: boolean
+  ChainProviderSelection:
+    type: object
+    properties:
+      tip:
+        type: string
+        enum: [woc, kallubi, bananablocks]
+      raw:
+        type: string
+        enum: [woc, kallubi, bananablocks]
+      broadcast:
+        type: string
+        enum: [arc, arcade, gorilla, publicnode, blockread]
+      addressUtxos:
+        type: string
+        enum: [woc, kallubi, bananablocks]
+      spent:
+        type: string
+        enum: [woc, bananablocks]
+  ChainRoutes:
+    type: object
+    properties:
+      main:
+        $ref: '#/components/schemas/ChainProviderSelection'
+      test:
+        $ref: '#/components/schemas/ChainProviderSelection'
+  ChainCellState:
+    type: object
+    required: [support]
+    properties:
+      support:
+        type: string
+        enum: [supported, unsupported, unverified, unconfigured]
+      reasonCode:
+        type: string
+  ChainNetworkCells:
+    type: object
+    required: [woc, kallubi, bananablocks, arc, arcade, gorilla, publicnode, blockread]
+    properties:
+      woc:
+        $ref: '#/components/schemas/ChainCellState'
+      kallubi:
+        $ref: '#/components/schemas/ChainCellState'
+      bananablocks:
+        $ref: '#/components/schemas/ChainCellState'
+      arc:
+        $ref: '#/components/schemas/ChainCellState'
+      arcade:
+        $ref: '#/components/schemas/ChainCellState'
+      gorilla:
+        $ref: '#/components/schemas/ChainCellState'
+      publicnode:
+        $ref: '#/components/schemas/ChainCellState'
+      blockread:
+        $ref: '#/components/schemas/ChainCellState'
+  ChainApiCatalogRow:
+    type: object
+    required: [apiId, main, test]
+    properties:
+      apiId:
+        type: string
+        enum: [tip, raw, broadcast, addressUtxos, spent]
+      main:
+        $ref: '#/components/schemas/ChainNetworkCells'
+      test:
+        $ref: '#/components/schemas/ChainNetworkCells'
+  ChainProviderInfo:
+    type: object
+    required: [id, displayName]
+    properties:
+      id:
+        type: string
+        enum: [woc, kallubi, bananablocks, arc, arcade, gorilla, publicnode, blockread]
+      displayName:
+        type: string
+  ChainCatalogView:
+    type: object
+    required: [providers, rows, routes, revision]
+    properties:
+      providers:
+        type: array
+        items:
+          $ref: '#/components/schemas/ChainProviderInfo'
+      rows:
+        type: array
+        items:
+          $ref: '#/components/schemas/ChainApiCatalogRow'
+      routes:
+        $ref: '#/components/schemas/ChainRoutes'
+      revision:
+        type: integer
+        format: int64
+  ChainProbeRequest:
+    type: object
+    required: [network, apiId]
+    properties:
+      network:
+        type: string
+        enum: [main, test]
+      apiId:
+        type: string
+        enum: [tip, raw, broadcast, addressUtxos, spent]
+  ChainProbeCell:
+    type: object
+    required: [providerId, verdict]
+    properties:
+      providerId:
+        type: string
+        enum: [woc, kallubi, bananablocks, arc, arcade, gorilla, publicnode, blockread]
+      verdict:
+        type: string
+        enum: [correct, error, incomplete, indeterminate, cancelled, skipped]
+      elapsedMs:
+        type: integer
+        format: int64
+      httpStatus:
+        type: integer
+      reasonCode:
+        type: string
+      observedHeight:
+        type: integer
+        format: int64
+      subOk:
+        type: integer
+      subTotal:
+        type: integer
+  ChainProbeResult:
+    type: object
+    required: [runId, network, apiId, caseVersion, testedAtMs, cells]
+    properties:
+      runId:
+        type: string
+      network:
+        type: string
+        enum: [main, test]
+      apiId:
+        type: string
+        enum: [tip, raw, broadcast, addressUtxos, spent]
+      caseVersion:
+        type: string
+      testedAtMs:
+        type: integer
+        format: int64
+      cells:
+        type: array
+        items:
+          $ref: '#/components/schemas/ChainProbeCell'
   DomainServer:
     type: object
     required: [id, name, network, baseUrl]
@@ -882,6 +1038,8 @@ schemas:
           $ref: '#/components/schemas/DomainServer'
       server:
         $ref: '#/components/schemas/ServerDefaults'
+      chainRoutes:
+        $ref: '#/components/schemas/ChainRoutes'
   SchedulerUpdate:
     type: object
     properties:
@@ -955,6 +1113,8 @@ schemas:
         type: array
         items:
           $ref: '#/components/schemas/DomainServer'
+      chainRoutes:
+        $ref: '#/components/schemas/ChainRoutes'
   CatalogRefreshRequest:
     type: object
     properties:

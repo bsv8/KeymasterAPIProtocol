@@ -62,6 +62,78 @@ type CatalogRefreshResponse struct {
 	Refreshed []map[string]any `json:"refreshed,omitempty"`
 }
 
+type ChainAPICatalogRow struct {
+	APIID string            `json:"apiId"`
+	Main  ChainNetworkCells `json:"main"`
+	Test  ChainNetworkCells `json:"test"`
+}
+
+type ChainCatalogView struct {
+	Providers []ChainProviderInfo  `json:"providers"`
+	Revision  int64                `json:"revision"`
+	Routes    ChainRoutes          `json:"routes"`
+	Rows      []ChainAPICatalogRow `json:"rows"`
+}
+
+type ChainCellState struct {
+	ReasonCode *string `json:"reasonCode,omitempty"`
+	Support    string  `json:"support"`
+}
+
+type ChainNetworkCells struct {
+	Arc          ChainCellState `json:"arc"`
+	Arcade       ChainCellState `json:"arcade"`
+	Bananablocks ChainCellState `json:"bananablocks"`
+	Blockread    ChainCellState `json:"blockread"`
+	Gorilla      ChainCellState `json:"gorilla"`
+	Kallubi      ChainCellState `json:"kallubi"`
+	Publicnode   ChainCellState `json:"publicnode"`
+	Woc          ChainCellState `json:"woc"`
+}
+
+type ChainProbeCell struct {
+	ElapsedMs      *int64  `json:"elapsedMs,omitempty"`
+	HttpStatus     *int    `json:"httpStatus,omitempty"`
+	ObservedHeight *int64  `json:"observedHeight,omitempty"`
+	ProviderID     string  `json:"providerId"`
+	ReasonCode     *string `json:"reasonCode,omitempty"`
+	SubOk          *int    `json:"subOk,omitempty"`
+	SubTotal       *int    `json:"subTotal,omitempty"`
+	Verdict        string  `json:"verdict"`
+}
+
+type ChainProbeRequest struct {
+	APIID   string `json:"apiId"`
+	Network string `json:"network"`
+}
+
+type ChainProbeResult struct {
+	APIID       string           `json:"apiId"`
+	CaseVersion string           `json:"caseVersion"`
+	Cells       []ChainProbeCell `json:"cells"`
+	Network     string           `json:"network"`
+	RunID       string           `json:"runId"`
+	TestedAtMs  int64            `json:"testedAtMs"`
+}
+
+type ChainProviderInfo struct {
+	DisplayName string `json:"displayName"`
+	ID          string `json:"id"`
+}
+
+type ChainProviderSelection struct {
+	AddressUtxos *string `json:"addressUtxos,omitempty"`
+	Broadcast    *string `json:"broadcast,omitempty"`
+	Raw          *string `json:"raw,omitempty"`
+	Spent        *string `json:"spent,omitempty"`
+	Tip          *string `json:"tip,omitempty"`
+}
+
+type ChainRoutes struct {
+	Main *ChainProviderSelection `json:"main,omitempty"`
+	Test *ChainProviderSelection `json:"test,omitempty"`
+}
+
 type CollectorConfigRequest struct {
 	Collectors        []CollectorEntry `json:"collectors,omitempty"`
 	EarlyTriggerCount *int             `json:"earlyTriggerCount,omitempty"`
@@ -560,6 +632,7 @@ type SetDefaultRootRequest struct {
 
 type Settings struct {
 	ApplicationOpenMode  string            `json:"applicationOpenMode"`
+	ChainRoutes          *ChainRoutes      `json:"chainRoutes,omitempty"`
 	DomainServers        []DomainServer    `json:"domainServers,omitempty"`
 	FeeRateSatoshisPerKb int64             `json:"feeRateSatoshisPerKb"`
 	Language             string            `json:"language"`
@@ -575,6 +648,7 @@ type Settings struct {
 
 type SettingsUpdate struct {
 	ApplicationOpenMode  *string          `json:"applicationOpenMode,omitempty"`
+	ChainRoutes          *ChainRoutes     `json:"chainRoutes,omitempty"`
 	DomainServers        []DomainServer   `json:"domainServers,omitempty"`
 	FeeRateSatoshisPerKb *int64           `json:"feeRateSatoshisPerKb,omitempty"`
 	Language             *string          `json:"language,omitempty"`

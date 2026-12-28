@@ -61,6 +61,78 @@ export interface CatalogRefreshResponse {
   refreshed?: Record<string, unknown>[];
 }
 
+export interface ChainAPICatalogRow {
+  apiId: string;
+  main: ChainNetworkCells;
+  test: ChainNetworkCells;
+}
+
+export interface ChainCatalogView {
+  providers: ChainProviderInfo[];
+  revision: number;
+  routes: ChainRoutes;
+  rows: ChainAPICatalogRow[];
+}
+
+export interface ChainCellState {
+  reasonCode?: string;
+  support: string;
+}
+
+export interface ChainNetworkCells {
+  arc: ChainCellState;
+  arcade: ChainCellState;
+  bananablocks: ChainCellState;
+  blockread: ChainCellState;
+  gorilla: ChainCellState;
+  kallubi: ChainCellState;
+  publicnode: ChainCellState;
+  woc: ChainCellState;
+}
+
+export interface ChainProbeCell {
+  elapsedMs?: number;
+  httpStatus?: number;
+  observedHeight?: number;
+  providerId: string;
+  reasonCode?: string;
+  subOk?: number;
+  subTotal?: number;
+  verdict: string;
+}
+
+export interface ChainProbeRequest {
+  apiId: string;
+  network: string;
+}
+
+export interface ChainProbeResult {
+  apiId: string;
+  caseVersion: string;
+  cells: ChainProbeCell[];
+  network: string;
+  runId: string;
+  testedAtMs: number;
+}
+
+export interface ChainProviderInfo {
+  displayName: string;
+  id: string;
+}
+
+export interface ChainProviderSelection {
+  addressUtxos?: string;
+  broadcast?: string;
+  raw?: string;
+  spent?: string;
+  tip?: string;
+}
+
+export interface ChainRoutes {
+  main?: ChainProviderSelection;
+  test?: ChainProviderSelection;
+}
+
 export interface CollectorConfigRequest {
   collectors?: CollectorEntry[];
   earlyTriggerCount?: number;
@@ -559,6 +631,7 @@ export interface SetDefaultRootRequest {
 
 export interface Settings {
   applicationOpenMode: string;
+  chainRoutes?: ChainRoutes;
   domainServers?: DomainServer[];
   feeRateSatoshisPerKb: number;
   language: string;
@@ -574,6 +647,7 @@ export interface Settings {
 
 export interface SettingsUpdate {
   applicationOpenMode?: string;
+  chainRoutes?: ChainRoutes;
   domainServers?: DomainServer[];
   feeRateSatoshisPerKb?: number;
   language?: string;

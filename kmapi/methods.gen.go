@@ -52,6 +52,8 @@ const (
 	MethodSellSessionsList         = "sell.sessions.list"         // params=nil result=SellSessionsView timeout=short
 	MethodSettingsArbitrationList  = "settings.arbitration.list"  // params=nil result=ArbitrationServicesView timeout=short
 	MethodSettingsArbitrationTest  = "settings.arbitration.test"  // params=ArbitrationTestRequest result=ArbitrationConnectionStatus timeout=long
+	MethodSettingsChainList        = "settings.chain.list"        // params=nil result=ChainCatalogView timeout=short
+	MethodSettingsChainProbeRow    = "settings.chain.probeRow"    // params=ChainProbeRequest result=ChainProbeResult timeout=long
 	MethodSettingsGet              = "settings.get"               // params=nil result=Settings timeout=short
 	MethodSettingsReset            = "settings.reset"             // params=RevisionRequest result=Settings timeout=short
 	MethodSettingsUpdate           = "settings.update"            // params=SettingsUpdate result=Settings timeout=short
@@ -117,6 +119,8 @@ var MethodTimeout = map[string]string{
 	"sell.sessions.list":         "short",
 	"settings.arbitration.list":  "short",
 	"settings.arbitration.test":  "long",
+	"settings.chain.list":        "short",
+	"settings.chain.probeRow":    "long",
 	"settings.get":               "short",
 	"settings.reset":             "short",
 	"settings.update":            "short",
@@ -182,6 +186,8 @@ var MethodParams = map[string]string{
 	"sell.sessions.list":         "null",
 	"settings.arbitration.list":  "null",
 	"settings.arbitration.test":  "ArbitrationTestRequest",
+	"settings.chain.list":        "null",
+	"settings.chain.probeRow":    "ChainProbeRequest",
 	"settings.get":               "null",
 	"settings.reset":             "RevisionRequest",
 	"settings.update":            "SettingsUpdate",
@@ -247,6 +253,8 @@ var MethodResult = map[string]string{
 	"sell.sessions.list":         "SellSessionsView",
 	"settings.arbitration.list":  "ArbitrationServicesView",
 	"settings.arbitration.test":  "ArbitrationConnectionStatus",
+	"settings.chain.list":        "ChainCatalogView",
+	"settings.chain.probeRow":    "ChainProbeResult",
 	"settings.get":               "Settings",
 	"settings.reset":             "Settings",
 	"settings.update":            "Settings",

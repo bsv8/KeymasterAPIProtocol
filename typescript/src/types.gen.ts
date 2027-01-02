@@ -283,24 +283,24 @@ export interface ConnectFilesFinishRequest {
 }
 
 export interface ConnectFilesFinishResponse {
-  appPublicKeyHex: string;
+  appId: string;
+  head: string;
   instanceId: string;
-  manifestSeedHashHex: string;
 }
 
 export interface ConnectFilesPrepareRequest {
+  appId?: string;
   instanceId?: string;
-  manifestSeedHashHex?: string;
 }
 
 export interface ConnectFilesPrepareResponse {
-  appPublicKeyHex: string;
+  appId: string;
   appVersion: string;
   description?: string;
   entrySeedHashHex: string;
   expiresAt: number;
+  head: string;
   instanceId: string;
-  manifestSeedHashHex: string;
   name?: string;
   resources: ConnectFilesResourceView[];
   status?: string;
@@ -344,6 +344,7 @@ export interface ConnectLaunchIssueResponse {
 }
 
 export interface ConnectLaunchRecordView {
+  appId?: string;
   appPublicKeyHex?: string;
   appVersion?: string;
   builtinId?: string;
@@ -352,7 +353,6 @@ export interface ConnectLaunchRecordView {
   icon?: string;
   id: string;
   lastSuccessAt: number;
-  manifestSeedHashHex?: string;
   name?: string;
   successCount: number;
   type: string;
@@ -459,6 +459,31 @@ export interface LivePublishFinishResult {
 
 export interface LivePublishSessionRequest {
   sessionId: string;
+}
+
+export interface NameEntry {
+  asset: string;
+  expiresAt: number;
+  name: string;
+  owner: string;
+  price: number;
+}
+
+export interface NameRequest {
+  action: string;
+  asset?: string;
+  name?: string;
+  preview?: string;
+  price?: number;
+  recipient?: string;
+  years?: number;
+}
+
+export interface NameResult {
+  items?: NameEntry[];
+  preview?: string;
+  summary: string;
+  txid?: string;
 }
 
 export interface Ok {

@@ -38,6 +38,7 @@ export const MethodLivePublishAbort = "live.publish.abort"; // params=LivePublis
 export const MethodLivePublishAppend = "live.publish.append"; // params=LivePublishSessionRequest result=Ok timeout=long
 export const MethodLivePublishBegin = "live.publish.begin"; // params=LivePublishBeginRequest result=LivePublishBeginResult timeout=long
 export const MethodLivePublishFinish = "live.publish.finish"; // params=LivePublishSessionRequest result=LivePublishFinishResult timeout=long
+export const MethodNameManage = "name.manage"; // params=NameRequest result=NameResult timeout=long
 export const MethodPluginsInspect = "plugins.inspect"; // params=null result=PluginsInspectView timeout=short
 export const MethodPricingBatch = "pricing.batch"; // params=PricingBatchRequest result=PricingBatchResponse timeout=short
 export const MethodPricingClearFile = "pricing.clearFile"; // params=PricingClearRequest result=PricingClearResponse timeout=short
@@ -103,6 +104,7 @@ export const MethodTimeout: Record<string, string> = {
   "live.publish.append": "long",
   "live.publish.begin": "long",
   "live.publish.finish": "long",
+  "name.manage": "long",
   "plugins.inspect": "short",
   "pricing.batch": "short",
   "pricing.clearFile": "short",
@@ -169,6 +171,7 @@ export const MethodParams: Record<string, string> = {
   "live.publish.append": "LivePublishSessionRequest",
   "live.publish.begin": "LivePublishBeginRequest",
   "live.publish.finish": "LivePublishSessionRequest",
+  "name.manage": "NameRequest",
   "plugins.inspect": "null",
   "pricing.batch": "PricingBatchRequest",
   "pricing.clearFile": "PricingClearRequest",
@@ -235,6 +238,7 @@ export const MethodResult: Record<string, string> = {
   "live.publish.append": "Ok",
   "live.publish.begin": "LivePublishBeginResult",
   "live.publish.finish": "LivePublishFinishResult",
+  "name.manage": "NameResult",
   "plugins.inspect": "PluginsInspectView",
   "pricing.batch": "PricingBatchResponse",
   "pricing.clearFile": "PricingClearResponse",

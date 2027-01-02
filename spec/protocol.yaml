@@ -161,6 +161,11 @@ methods:
     result: SellSessionsView
     timeout: short
     description: 售卖会话历史（按会话分组，含会话内交付记录与报价金额；只读，不含本机绝对路径）
+  - name: name.manage
+    params: NameRequest
+    result: NameResult
+    timeout: long
+    description: 钱包名字查询、交易预览、确认与取消
   - name: settings.get
     params: null
     result: Settings
@@ -528,6 +533,36 @@ schemas:
     properties:
       ok:
         type: boolean
+  NameRequest:
+    type: object
+    required: [action]
+    properties:
+      action: {type: string}
+      name: {type: string}
+      asset: {type: string}
+      recipient: {type: string}
+      years: {type: integer, format: int64}
+      price: {type: integer, format: int64}
+      preview: {type: string}
+  NameEntry:
+    type: object
+    required: [name, asset, owner, price, expiresAt]
+    properties:
+      name: {type: string}
+      asset: {type: string}
+      owner: {type: string}
+      price: {type: integer, format: int64}
+      expiresAt: {type: integer, format: int64}
+  NameResult:
+    type: object
+    required: [summary]
+    properties:
+      summary: {type: string}
+      preview: {type: string}
+      txid: {type: string}
+      items:
+        type: array
+        items: {$ref: NameEntry}
   RevisionRequest:
     type: object
     required: [revision]
@@ -1816,9 +1851,9 @@ schemas:
       url:
         type: string
         description: URL 渠道完整入口（已验证记录给出签名入口；未绑定内置项给出配置入口；同版本 URL 可用时给出可启动地址）
-      manifestSeedHashHex:
+      appId:
         type: string
-        description: Files 渠道应用单 Seed Hash（同版本 Files 可用时给出）
+        description: Files 应用的永久 KMA ID
       successCount:
         type: integer
         format: int64
@@ -1854,30 +1889,31 @@ schemas:
         format: int64
   ConnectFilesPrepareRequest:
     type: object
-    description: 内容模式附带应用单二进制附件；哈希模式只传 manifestSeedHashHex；接管已准备实例只传 instanceId（不重新取单/取件）。三者按优先级互斥。
+    description: 按永久 KMA 应用 ID 启动，或按 instanceId 接管已经验证的沙箱。两者互斥。
     properties:
-      manifestSeedHashHex:
+      appId:
         type: string
       instanceId:
         type: string
   ConnectFilesPrepareResponse:
     type: object
-    required: [instanceId, token, appPublicKeyHex, appVersion, manifestSeedHashHex, entrySeedHashHex, resources, expiresAt]
+    required: [instanceId, token, appId, head, appVersion, entrySeedHashHex, resources, expiresAt]
     properties:
       instanceId:
         type: string
       token:
         type: string
-        description: 沙箱引导页一次性交接令牌（与实例绑定，装配后失效）
-      appPublicKeyHex:
+        description: 沙箱引导页一次性交接令牌
+      appId:
         type: string
+      head:
+        type: string
+        description: 已验证合约输出所在的交易 ID
       appVersion:
         type: string
       name:
         type: string
       description:
-        type: string
-      manifestSeedHashHex:
         type: string
       entrySeedHashHex:
         type: string
@@ -1890,7 +1926,7 @@ schemas:
         format: int64
       status:
         type: string
-        description: 实例处置状态；prepared=本次请求为首次创建者（可建视图），focused=同实例已在运行（宿主不得新建沙箱、不下发令牌）
+        description: prepared 为首次接管，focused 表示已运行
   ConnectFilesChunkRequest:
     type: object
     required: [instanceId, seedHashHex, offset]
@@ -1920,13 +1956,13 @@ schemas:
         type: string
   ConnectFilesFinishResponse:
     type: object
-    required: [instanceId, appPublicKeyHex, manifestSeedHashHex]
+    required: [instanceId, appId, head]
     properties:
       instanceId:
         type: string
-      appPublicKeyHex:
+      appId:
         type: string
-      manifestSeedHashHex:
+      head:
         type: string
   ConnectFilesAbortRequest:
     type: object

@@ -284,28 +284,28 @@ type ConnectFilesFinishRequest struct {
 }
 
 type ConnectFilesFinishResponse struct {
-	AppPublicKeyHex     string `json:"appPublicKeyHex"`
-	InstanceID          string `json:"instanceId"`
-	ManifestSeedHashHex string `json:"manifestSeedHashHex"`
+	AppID      string `json:"appId"`
+	Head       string `json:"head"`
+	InstanceID string `json:"instanceId"`
 }
 
 type ConnectFilesPrepareRequest struct {
-	InstanceID          *string `json:"instanceId,omitempty"`
-	ManifestSeedHashHex *string `json:"manifestSeedHashHex,omitempty"`
+	AppID      *string `json:"appId,omitempty"`
+	InstanceID *string `json:"instanceId,omitempty"`
 }
 
 type ConnectFilesPrepareResponse struct {
-	AppPublicKeyHex     string                     `json:"appPublicKeyHex"`
-	AppVersion          string                     `json:"appVersion"`
-	Description         *string                    `json:"description,omitempty"`
-	EntrySeedHashHex    string                     `json:"entrySeedHashHex"`
-	ExpiresAt           int64                      `json:"expiresAt"`
-	InstanceID          string                     `json:"instanceId"`
-	ManifestSeedHashHex string                     `json:"manifestSeedHashHex"`
-	Name                *string                    `json:"name,omitempty"`
-	Resources           []ConnectFilesResourceView `json:"resources"`
-	Status              *string                    `json:"status,omitempty"`
-	Token               string                     `json:"token"`
+	AppID            string                     `json:"appId"`
+	AppVersion       string                     `json:"appVersion"`
+	Description      *string                    `json:"description,omitempty"`
+	EntrySeedHashHex string                     `json:"entrySeedHashHex"`
+	ExpiresAt        int64                      `json:"expiresAt"`
+	Head             string                     `json:"head"`
+	InstanceID       string                     `json:"instanceId"`
+	Name             *string                    `json:"name,omitempty"`
+	Resources        []ConnectFilesResourceView `json:"resources"`
+	Status           *string                    `json:"status,omitempty"`
+	Token            string                     `json:"token"`
 }
 
 type ConnectFilesResourceView struct {
@@ -345,19 +345,19 @@ type ConnectLaunchIssueResponse struct {
 }
 
 type ConnectLaunchRecordView struct {
-	AppPublicKeyHex     *string `json:"appPublicKeyHex,omitempty"`
-	AppVersion          *string `json:"appVersion,omitempty"`
-	BuiltinID           *string `json:"builtinId,omitempty"`
-	Channel             *string `json:"channel,omitempty"`
-	Description         *string `json:"description,omitempty"`
-	Icon                *string `json:"icon,omitempty"`
-	ID                  string  `json:"id"`
-	LastSuccessAt       int64   `json:"lastSuccessAt"`
-	ManifestSeedHashHex *string `json:"manifestSeedHashHex,omitempty"`
-	Name                *string `json:"name,omitempty"`
-	SuccessCount        int64   `json:"successCount"`
-	Type                string  `json:"type"`
-	URL                 *string `json:"url,omitempty"`
+	AppID           *string `json:"appId,omitempty"`
+	AppPublicKeyHex *string `json:"appPublicKeyHex,omitempty"`
+	AppVersion      *string `json:"appVersion,omitempty"`
+	BuiltinID       *string `json:"builtinId,omitempty"`
+	Channel         *string `json:"channel,omitempty"`
+	Description     *string `json:"description,omitempty"`
+	Icon            *string `json:"icon,omitempty"`
+	ID              string  `json:"id"`
+	LastSuccessAt   int64   `json:"lastSuccessAt"`
+	Name            *string `json:"name,omitempty"`
+	SuccessCount    int64   `json:"successCount"`
+	Type            string  `json:"type"`
+	URL             *string `json:"url,omitempty"`
 }
 
 type ConnectLauncherRemoveRequest struct {
@@ -460,6 +460,31 @@ type LivePublishFinishResult struct {
 
 type LivePublishSessionRequest struct {
 	SessionID string `json:"sessionId"`
+}
+
+type NameEntry struct {
+	Asset     string `json:"asset"`
+	ExpiresAt int64  `json:"expiresAt"`
+	Name      string `json:"name"`
+	Owner     string `json:"owner"`
+	Price     int64  `json:"price"`
+}
+
+type NameRequest struct {
+	Action    string  `json:"action"`
+	Asset     *string `json:"asset,omitempty"`
+	Name      *string `json:"name,omitempty"`
+	Preview   *string `json:"preview,omitempty"`
+	Price     *int64  `json:"price,omitempty"`
+	Recipient *string `json:"recipient,omitempty"`
+	Years     *int64  `json:"years,omitempty"`
+}
+
+type NameResult struct {
+	Items   []NameEntry `json:"items,omitempty"`
+	Preview *string     `json:"preview,omitempty"`
+	Summary string      `json:"summary"`
+	Txid    *string     `json:"txid,omitempty"`
 }
 
 type Ok struct {

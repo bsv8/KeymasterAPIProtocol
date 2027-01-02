@@ -40,6 +40,7 @@ const (
 	MethodLivePublishAppend        = "live.publish.append"        // params=LivePublishSessionRequest result=Ok timeout=long
 	MethodLivePublishBegin         = "live.publish.begin"         // params=LivePublishBeginRequest result=LivePublishBeginResult timeout=long
 	MethodLivePublishFinish        = "live.publish.finish"        // params=LivePublishSessionRequest result=LivePublishFinishResult timeout=long
+	MethodNameManage               = "name.manage"                // params=NameRequest result=NameResult timeout=long
 	MethodPluginsInspect           = "plugins.inspect"            // params=nil result=PluginsInspectView timeout=short
 	MethodPricingBatch             = "pricing.batch"              // params=PricingBatchRequest result=PricingBatchResponse timeout=short
 	MethodPricingClearFile         = "pricing.clearFile"          // params=PricingClearRequest result=PricingClearResponse timeout=short
@@ -107,6 +108,7 @@ var MethodTimeout = map[string]string{
 	"live.publish.append":        "long",
 	"live.publish.begin":         "long",
 	"live.publish.finish":        "long",
+	"name.manage":                "long",
 	"plugins.inspect":            "short",
 	"pricing.batch":              "short",
 	"pricing.clearFile":          "short",
@@ -174,6 +176,7 @@ var MethodParams = map[string]string{
 	"live.publish.append":        "LivePublishSessionRequest",
 	"live.publish.begin":         "LivePublishBeginRequest",
 	"live.publish.finish":        "LivePublishSessionRequest",
+	"name.manage":                "NameRequest",
 	"plugins.inspect":            "null",
 	"pricing.batch":              "PricingBatchRequest",
 	"pricing.clearFile":          "PricingClearRequest",
@@ -241,6 +244,7 @@ var MethodResult = map[string]string{
 	"live.publish.append":        "Ok",
 	"live.publish.begin":         "LivePublishBeginResult",
 	"live.publish.finish":        "LivePublishFinishResult",
+	"name.manage":                "NameResult",
 	"plugins.inspect":            "PluginsInspectView",
 	"pricing.batch":              "PricingBatchResponse",
 	"pricing.clearFile":          "PricingClearResponse",

@@ -161,6 +161,11 @@ methods:
     result: SellSessionsView
     timeout: short
     description: 售卖会话历史（按会话分组，含会话内交付记录与报价金额；只读，不含本机绝对路径）
+  - name: kma.manage
+    params: KmaRequest
+    result: KmaResult
+    timeout: long
+    description: KMA 索引、导入、交易预览、确认和取消
   - name: name.manage
     params: NameRequest
     result: NameResult
@@ -533,6 +538,30 @@ schemas:
     properties:
       ok:
         type: boolean
+  KmaRequest:
+    type: object
+    required: [action]
+    properties:
+      action: {type: string}
+      asset: {type: string}
+      head: {type: string}
+      recipient: {type: string}
+      price: {type: string}
+      manifest: {type: string}
+      preview: {type: string}
+      hash: {type: string}
+      receipt: {type: string}
+      message: {type: string}
+      follow: {type: boolean}
+      tip: {type: string}
+  KmaResult:
+    type: object
+    required: [summary]
+    properties:
+      summary: {type: string}
+      preview: {type: string}
+      txid: {type: string}
+      snapshot: {type: string}
   NameRequest:
     type: object
     required: [action]

@@ -34,6 +34,7 @@ export const MethodEventsSubscribe = "events.subscribe"; // params=EventsSubscri
 export const MethodFilesBrowse = "files.browse"; // params=BrowseRequest result=BrowseView timeout=short
 export const MethodFilesList = "files.list"; // params=null result=FilesView timeout=short
 export const MethodInfoGet = "info.get"; // params=null result=Info timeout=short
+export const MethodKmaManage = "kma.manage"; // params=KmaRequest result=KmaResult timeout=long
 export const MethodLivePublishAbort = "live.publish.abort"; // params=LivePublishSessionRequest result=Ok timeout=short
 export const MethodLivePublishAppend = "live.publish.append"; // params=LivePublishSessionRequest result=Ok timeout=long
 export const MethodLivePublishBegin = "live.publish.begin"; // params=LivePublishBeginRequest result=LivePublishBeginResult timeout=long
@@ -100,6 +101,7 @@ export const MethodTimeout: Record<string, string> = {
   "files.browse": "short",
   "files.list": "short",
   "info.get": "short",
+  "kma.manage": "long",
   "live.publish.abort": "short",
   "live.publish.append": "long",
   "live.publish.begin": "long",
@@ -167,6 +169,7 @@ export const MethodParams: Record<string, string> = {
   "files.browse": "BrowseRequest",
   "files.list": "null",
   "info.get": "null",
+  "kma.manage": "KmaRequest",
   "live.publish.abort": "LivePublishSessionRequest",
   "live.publish.append": "LivePublishSessionRequest",
   "live.publish.begin": "LivePublishBeginRequest",
@@ -234,6 +237,7 @@ export const MethodResult: Record<string, string> = {
   "files.browse": "BrowseView",
   "files.list": "FilesView",
   "info.get": "Info",
+  "kma.manage": "KmaResult",
   "live.publish.abort": "Ok",
   "live.publish.append": "Ok",
   "live.publish.begin": "LivePublishBeginResult",

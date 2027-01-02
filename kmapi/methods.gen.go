@@ -36,6 +36,7 @@ const (
 	MethodFilesBrowse              = "files.browse"               // params=BrowseRequest result=BrowseView timeout=short
 	MethodFilesList                = "files.list"                 // params=nil result=FilesView timeout=short
 	MethodInfoGet                  = "info.get"                   // params=nil result=Info timeout=short
+	MethodKmaManage                = "kma.manage"                 // params=KmaRequest result=KmaResult timeout=long
 	MethodLivePublishAbort         = "live.publish.abort"         // params=LivePublishSessionRequest result=Ok timeout=short
 	MethodLivePublishAppend        = "live.publish.append"        // params=LivePublishSessionRequest result=Ok timeout=long
 	MethodLivePublishBegin         = "live.publish.begin"         // params=LivePublishBeginRequest result=LivePublishBeginResult timeout=long
@@ -104,6 +105,7 @@ var MethodTimeout = map[string]string{
 	"files.browse":               "short",
 	"files.list":                 "short",
 	"info.get":                   "short",
+	"kma.manage":                 "long",
 	"live.publish.abort":         "short",
 	"live.publish.append":        "long",
 	"live.publish.begin":         "long",
@@ -172,6 +174,7 @@ var MethodParams = map[string]string{
 	"files.browse":               "BrowseRequest",
 	"files.list":                 "null",
 	"info.get":                   "null",
+	"kma.manage":                 "KmaRequest",
 	"live.publish.abort":         "LivePublishSessionRequest",
 	"live.publish.append":        "LivePublishSessionRequest",
 	"live.publish.begin":         "LivePublishBeginRequest",
@@ -240,6 +243,7 @@ var MethodResult = map[string]string{
 	"files.browse":               "BrowseView",
 	"files.list":                 "FilesView",
 	"info.get":                   "Info",
+	"kma.manage":                 "KmaResult",
 	"live.publish.abort":         "Ok",
 	"live.publish.append":        "Ok",
 	"live.publish.begin":         "LivePublishBeginResult",

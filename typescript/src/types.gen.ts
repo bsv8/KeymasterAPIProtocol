@@ -437,6 +437,28 @@ export interface Info {
 export interface JsonValue {
 }
 
+export interface KmaRequest {
+  action: string;
+  asset?: string;
+  follow?: boolean;
+  hash?: string;
+  head?: string;
+  manifest?: string;
+  message?: string;
+  preview?: string;
+  price?: string;
+  receipt?: string;
+  recipient?: string;
+  tip?: string;
+}
+
+export interface KmaResult {
+  preview?: string;
+  snapshot?: string;
+  summary: string;
+  txid?: string;
+}
+
 export interface LivePublishBeginRequest {
   aunelOrigin: string;
   description: string;

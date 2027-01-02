@@ -438,6 +438,28 @@ type Info struct {
 type JsonValue struct {
 }
 
+type KmaRequest struct {
+	Action    string  `json:"action"`
+	Asset     *string `json:"asset,omitempty"`
+	Follow    *bool   `json:"follow,omitempty"`
+	Hash      *string `json:"hash,omitempty"`
+	Head      *string `json:"head,omitempty"`
+	Manifest  *string `json:"manifest,omitempty"`
+	Message   *string `json:"message,omitempty"`
+	Preview   *string `json:"preview,omitempty"`
+	Price     *string `json:"price,omitempty"`
+	Receipt   *string `json:"receipt,omitempty"`
+	Recipient *string `json:"recipient,omitempty"`
+	Tip       *string `json:"tip,omitempty"`
+}
+
+type KmaResult struct {
+	Preview  *string `json:"preview,omitempty"`
+	Snapshot *string `json:"snapshot,omitempty"`
+	Summary  string  `json:"summary"`
+	Txid     *string `json:"txid,omitempty"`
+}
+
 type LivePublishBeginRequest struct {
 	AunelOrigin               string `json:"aunelOrigin"`
 	Description               string `json:"description"`
